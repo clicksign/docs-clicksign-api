@@ -1366,6 +1366,45 @@
     },
     {
       "_type": "request",
+      "_id": "req_embedded_signature_signers",
+      "parentId": "fld_3a6a06bd110a43dcb95296c0942734a6",
+      "name": "Embedded signature — signatários e observador",
+      "description": "",
+      "url": "https://{{host}}/api/v1/flows",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Proposta Crédito — embedded_signature com signatários\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-tavola\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        },\n        \"signers\": [\n          {\n            \"name\": \"{{person_name}}\",\n            \"phone_number\": \"{{phone_number}}\"\n          },\n          {\n            \"name\": \"Maria Testemunha\",\n            \"email\": \"maria.testemunha@exemplo.com\"\n          }\n        ],\n        \"signature_watchers\": [\n          {\n            \"email\": \"observador.final@exemplo.com\",\n            \"kind\": \"on_finished\"\n          }\n        ]\n      },\n      \"type\": \"embedded_signature\"\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ access_token }}"
+        }
+      ],
+      "authentication": {
+        "type": "apikey",
+        "disabled": false,
+        "key": "Authorization",
+        "value": "{{ access_token }}",
+        "addTo": "header"
+      },
+      "metaSortKey": 1000000000014.25,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_type": "request",
       "_id": "req_signature_template_mappings",
       "parentId": "fld_3a6a06bd110a43dcb95296c0942734a6",
       "name": "Signature — modelo + template_mappings",
