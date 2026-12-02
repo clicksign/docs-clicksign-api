@@ -19,20 +19,41 @@ body:json {
       "context": {
         "documents": [
           {
-            "filename": "contrato-proposta.pdf",
-            "kind": "file",
-            "s3_bucket": "meu-bucket",
-            "s3_key": "caminho/para/contrato.pdf"
+            "filename": "{{person_name}}.docx",
+            "kind": "template",
+            "template_key": "uuid-do-modelo"
           }
         ],
+        "settings": {
+          "folder_key": "uuid-da-pasta"
+        },
         "signers": [
           {
             "name": "{{person_name}}",
-            "phone_number": "{{phone_number}}"
+            "phone_number": "{{phone_number}}",
+            "birthday": "{{person_birthday}}",
+            "documentation": "{{person_documentation}}",
+            "group": 1,
+            "roles": [
+              "sign"
+            ],
+            "auths": [
+              "liveness",
+              "whatsapp"
+            ]
           },
           {
-            "name": "Maria Testemunha",
-            "email": "maria.testemunha@exemplo.com"
+            "name": "Signatário Fixo",
+            "email": "signatario.fixo@exemplo.com",
+            "has_documentation": true,
+            "documentation": "34623794024",
+            "group": 2,
+            "roles": [
+              "witness"
+            ],
+            "auths": [
+              "email"
+            ]
           }
         ],
         "signature_watchers": [
