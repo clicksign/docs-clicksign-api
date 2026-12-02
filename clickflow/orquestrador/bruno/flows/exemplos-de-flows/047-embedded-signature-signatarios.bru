@@ -19,14 +19,12 @@ body:json {
       "context": {
         "documents": [
           {
-            "filename": "contrato.docx",
-            "kind": "template",
-            "template_key": "{{template_key}}"
+            "filename": "contrato-proposta.pdf",
+            "kind": "file",
+            "s3_bucket": "meu-bucket",
+            "s3_key": "caminho/para/contrato.pdf"
           }
         ],
-        "settings": {
-          "folder_key": "{{folder_key}}"
-        },
         "signers": [
           {
             "name": "{{person_name}}",
