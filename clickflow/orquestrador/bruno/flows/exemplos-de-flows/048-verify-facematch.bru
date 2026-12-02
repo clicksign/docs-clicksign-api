@@ -1,0 +1,41 @@
+meta {
+  name: Verify — facematch
+  type: http
+  seq: 48
+}
+
+post {
+  url: https://{{host}}/api/v1/flows
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "name": "Proposta Crédito — verify liveness + documentscopy + facematch",
+  "steps": [
+    {
+      "context": {
+        "authentication": "liveness"
+      },
+      "type": "verify"
+    },
+    {
+      "context": {
+        "authentication": "documentscopy"
+      },
+      "type": "verify"
+    },
+    {
+      "context": {
+        "authentication": "facematch"
+      },
+      "type": "verify"
+    }
+  ]
+}
+}
+
+docs {
+  Facematch roda em segundo plano, sem captura para o consumidor: compara a selfie (liveness, biometric_behavior ou identity_biometrics) com o documento (documentscopy) dos steps verify anteriores da mesma execução. Sem esses dois steps antes, o step facematch falha. Só funciona com facematch habilitado no ambiente.
+}
