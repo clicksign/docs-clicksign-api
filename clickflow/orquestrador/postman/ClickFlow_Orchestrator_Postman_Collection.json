@@ -902,66 +902,6 @@
 							"response": []
 						},
 						{
-							"name": "Form — atualização de contato",
-							"request": {
-								"method": "POST",
-								"header": [
-									{
-										"key": "Authorization",
-										"value": "{{access_token}}",
-										"type": "text"
-									},
-									{
-										"key": "Content-Type",
-										"value": "application/json",
-										"type": "text"
-									}
-								],
-								"url": {
-									"raw": "https://{{host}}/api/v1/flows",
-									"protocol": "https",
-									"host": [
-										"{{host}}"
-									],
-									"path": [
-										"api",
-										"v1",
-										"flows"
-									]
-								},
-								"body": {
-									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — form com atualização de contato\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"contact\": {\n          \"person_birthday\": \"person-birthday-b8f2a1c3d4e5\",\n          \"person_documentation\": \"person-documentation-d0349c5e8e90\",\n          \"person_name\": \"person-name-4e578ecaa76c\",\n          \"phone_number\": \"phone-number-3d172314e41b\"\n        },\n        \"version_key\": \"a0cfcec8-4d18-49a8-b6d1-85df293d5cb4\"\n      },\n      \"type\": \"form\"\n    }\n  ]\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"auth": {
-									"type": "apikey",
-									"apikey": [
-										{
-											"key": "key",
-											"value": "Authorization",
-											"type": "string"
-										},
-										{
-											"key": "value",
-											"value": "{{access_token}}",
-											"type": "string"
-										},
-										{
-											"key": "in",
-											"value": "header",
-											"type": "string"
-										}
-									]
-								}
-							},
-							"response": []
-						},
-						{
 							"name": "Form — Injeção de respostas de formulários anteriores",
 							"request": {
 								"method": "POST",
@@ -1294,7 +1234,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com configurações do envelope\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"contact\": {\n          \"person_birthday\": \"person-birthday-b8f2a1c3d4e5\",\n          \"person_documentation\": \"person-documentation-d0349c5e8e90\",\n          \"person_name\": \"person-name-4e578ecaa76c\",\n          \"phone_number\": \"phone-number-3d172314e41b\"\n        },\n        \"version_key\": \"a0cfcec8-4d18-49a8-b6d1-85df293d5cb4\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"{{person_name}}_settings.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-tavola\"\n          }\n        ],\n        \"settings\": {\n          \"auto_close\": false,\n          \"block_after_refusal\": false,\n          \"deadline_at\": 30,\n          \"default_message\": \"Documento referente a {{data-contrato-d0349c5e8e90}}.\",\n          \"default_subject\": \"Assine seu documento, {{person_name}}\",\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\",\n          \"locale\": \"en-US\",\n          \"name\": \"Envelope {{person_name}} — {{data-contrato-d0349c5e8e90}}\",\n          \"remind_interval\": \"2\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com configurações do envelope\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"{{person_name}}_settings.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"auto_close\": false,\n          \"block_after_refusal\": false,\n          \"deadline_at\": 30,\n          \"default_message\": \"Documento referente a {{data-contrato-d0349c5e8e90}}.\",\n          \"default_subject\": \"Assine seu documento, {{person_name}}\",\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\",\n          \"locale\": \"en-US\",\n          \"name\": \"Envelope {{person_name}} — {{data-contrato-d0349c5e8e90}}\",\n          \"remind_interval\": \"2\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1414,7 +1354,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — form + signature com filename\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"contact\": {\n          \"person_birthday\": \"person-birthday-b8f2a1c3d4e5\",\n          \"person_documentation\": \"person-documentation-d0349c5e8e90\",\n          \"person_name\": \"person-name-4e578ecaa76c\",\n          \"phone_number\": \"phone-number-3d172314e41b\"\n        },\n        \"version_key\": \"a0cfcec8-4d18-49a8-b6d1-85df293d5cb4\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"doc_{{person_name}}_{{field-key-do-version}}.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-tavola\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\",\n          \"name\": \"Envelope {{person_name}}\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — form + signature com filename\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"doc_{{person_name}}_{{field-key-do-version}}.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\",\n          \"name\": \"Envelope {{person_name}}\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1445,7 +1385,7 @@
 							"response": []
 						},
 						{
-							"name": "Signature — arquivo S3 + modelo Tavola",
+							"name": "Signature — arquivo S3 + template",
 							"request": {
 								"method": "POST",
 								"header": [
@@ -1474,7 +1414,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — arquivo S3 + template\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"anexo.pdf\",\n            \"kind\": \"file\",\n            \"s3_bucket\": \"meu-bucket\",\n            \"s3_key\": \"caminho/para/anexo.pdf\"\n          },\n          {\n            \"filename\": \"contrato.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-tavola\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — arquivo S3 + template\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"anexo.pdf\",\n            \"kind\": \"file\",\n            \"s3_bucket\": \"meu-bucket\",\n            \"s3_key\": \"caminho/para/anexo.pdf\"\n          },\n          {\n            \"filename\": \"contrato.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1594,7 +1534,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com signatários extras\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"{{person_name}}.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-tavola\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\",\n          \"name\": \"Envelope {{person_name}}\"\n        },\n        \"signers\": [\n          {\n            \"auths\": [\n              \"handwritten\"\n            ],\n            \"birthday\": \"2021-07-15\",\n            \"communicate_events\": {\n              \"document_signed\": \"email\",\n              \"signature_reminder\": \"email\",\n              \"signature_request\": \"email\"\n            },\n            \"documentation\": \"34623794024\",\n            \"email\": \"signatario.fixo@mail.com\",\n            \"group\": 1,\n            \"has_documentation\": true,\n            \"location_required_enabled\": true,\n            \"name\": \"Signatário Fixo\",\n            \"phone_number\": \"49999999999\",\n            \"refusable\": false,\n            \"roles\": [\n              \"witness\"\n            ]\n          },\n          {\n            \"auths\": [\n              \"liveness\",\n              \"whatsapp\"\n            ],\n            \"birthday\": \"{{person_birthday}}\",\n            \"documentation\": \"{{person_documentation}}\",\n            \"group\": 2,\n            \"name\": \"{{person_name}}\",\n            \"phone_number\": \"{{phone_number}}\",\n            \"roles\": [\n              \"sign\"\n            ]\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com signatários extras\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"{{person_name}}.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\",\n          \"name\": \"Envelope {{person_name}}\"\n        },\n        \"signers\": [\n          {\n            \"auths\": [\n              \"handwritten\"\n            ],\n            \"birthday\": \"2021-07-15\",\n            \"communicate_events\": {\n              \"document_signed\": \"email\",\n              \"signature_reminder\": \"email\",\n              \"signature_request\": \"email\"\n            },\n            \"documentation\": \"34623794024\",\n            \"email\": \"signatario.fixo@mail.com\",\n            \"group\": 1,\n            \"has_documentation\": true,\n            \"location_required_enabled\": true,\n            \"name\": \"Signatário Fixo\",\n            \"phone_number\": \"49999999999\",\n            \"refusable\": false,\n            \"roles\": [\n              \"witness\"\n            ]\n          },\n          {\n            \"auths\": [\n              \"liveness\",\n              \"whatsapp\"\n            ],\n            \"birthday\": \"{{person_birthday}}\",\n            \"documentation\": \"{{person_documentation}}\",\n            \"group\": 2,\n            \"name\": \"{{person_name}}\",\n            \"phone_number\": \"{{phone_number}}\",\n            \"roles\": [\n              \"sign\"\n            ]\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1806,7 +1746,7 @@
 							"response": []
 						},
 						{
-							"name": "Signature — modelo Tavola",
+							"name": "Signature — template",
 							"request": {
 								"method": "POST",
 								"header": [
@@ -1835,7 +1775,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — template\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato-proposta.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-tavola\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — template\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato-proposta.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1895,7 +1835,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — form + assinatura com anexo do form\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"contact\": {\n          \"person_birthday\": \"person-birthday-b8f2a1c3d4e5\",\n          \"person_documentation\": \"person-documentation-d0349c5e8e90\",\n          \"person_name\": \"person-name-4e578ecaa76c\",\n          \"phone_number\": \"phone-number-3d172314e41b\"\n        },\n        \"version_key\": \"a0cfcec8-4d18-49a8-b6d1-85df293d5cb4\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-tavola\"\n          },\n          {\n            \"field_key\": \"upload-comprovante-abc1\",\n            \"kind\": \"form_attachment\"\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — form + assinatura com anexo do form\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          },\n          {\n            \"field_key\": \"upload-comprovante-abc1\",\n            \"kind\": \"form_attachment\"\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1955,7 +1895,67 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — embedded_signature com anexo do form\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"contact\": {\n          \"person_birthday\": \"person-birthday-b8f2a1c3d4e5\",\n          \"person_documentation\": \"person-documentation-d0349c5e8e90\",\n          \"person_name\": \"person-name-4e578ecaa76c\",\n          \"phone_number\": \"phone-number-3d172314e41b\"\n        },\n        \"version_key\": \"a0cfcec8-4d18-49a8-b6d1-85df293d5cb4\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-tavola\"\n          },\n          {\n            \"field_key\": \"upload-comprovante-abc1\",\n            \"filename\": \"comprovante.pdf\",\n            \"kind\": \"form_attachment\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"embedded_signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — embedded_signature com anexo do form\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          },\n          {\n            \"field_key\": \"upload-comprovante-abc1\",\n            \"filename\": \"comprovante.pdf\",\n            \"kind\": \"form_attachment\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"embedded_signature\"\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{access_token}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Embedded signature — signatários e observador",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{access_token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://{{host}}/api/v1/flows",
+									"protocol": "https",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flows"
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Proposta Crédito — embedded_signature com signatários\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"{{person_name}}.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"uuid-da-pasta\"\n        },\n        \"signers\": [\n          {\n            \"name\": \"{{person_name}}\",\n            \"phone_number\": \"{{phone_number}}\",\n            \"birthday\": \"{{person_birthday}}\",\n            \"documentation\": \"{{person_documentation}}\",\n            \"group\": 1,\n            \"roles\": [\n              \"sign\"\n            ],\n            \"auths\": [\n              \"liveness\",\n              \"whatsapp\"\n            ]\n          },\n          {\n            \"name\": \"Signatário Fixo\",\n            \"email\": \"signatario.fixo@exemplo.com\",\n            \"has_documentation\": true,\n            \"documentation\": \"34623794024\",\n            \"group\": 2,\n            \"roles\": [\n              \"witness\"\n            ],\n            \"auths\": [\n              \"email\"\n            ]\n          }\n        ],\n        \"signature_watchers\": [\n          {\n            \"email\": \"observador.final@exemplo.com\",\n            \"kind\": \"on_finished\"\n          }\n        ]\n      },\n      \"type\": \"embedded_signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -2015,7 +2015,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com de-para explícito\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato-proposta.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-tavola\",\n            \"template_mappings\": {\n              \"CPF_DO_PARTICIPANTE\": \"person-documentation-d0349c5e8e90\",\n              \"NOME_DO_PARTICIPANTE\": \"person-name-4e578ecaa76c\"\n            }\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com de-para explícito\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato-proposta.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\",\n            \"template_mappings\": {\n              \"CPF_DO_PARTICIPANTE\": \"person-documentation-d0349c5e8e90\",\n              \"NOME_DO_PARTICIPANTE\": \"person-name-4e578ecaa76c\"\n            }\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"

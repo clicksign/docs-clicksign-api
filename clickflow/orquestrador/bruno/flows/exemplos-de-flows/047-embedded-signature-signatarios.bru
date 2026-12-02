@@ -1,0 +1,69 @@
+meta {
+  name: Embedded signature — signatários e observador
+  type: http
+  seq: 47
+}
+
+post {
+  url: https://{{host}}/api/v1/flows
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "name": "Proposta Crédito — embedded_signature com signatários",
+  "steps": [
+    {
+      "type": "embedded_signature",
+      "context": {
+        "documents": [
+          {
+            "filename": "{{person_name}}.docx",
+            "kind": "template",
+            "template_key": "uuid-do-modelo"
+          }
+        ],
+        "settings": {
+          "folder_key": "uuid-da-pasta"
+        },
+        "signers": [
+          {
+            "name": "{{person_name}}",
+            "phone_number": "{{phone_number}}",
+            "birthday": "{{person_birthday}}",
+            "documentation": "{{person_documentation}}",
+            "group": 1,
+            "roles": [
+              "sign"
+            ],
+            "auths": [
+              "liveness",
+              "whatsapp"
+            ]
+          },
+          {
+            "name": "Signatário Fixo",
+            "email": "signatario.fixo@exemplo.com",
+            "has_documentation": true,
+            "documentation": "34623794024",
+            "group": 2,
+            "roles": [
+              "witness"
+            ],
+            "auths": [
+              "email"
+            ]
+          }
+        ],
+        "signature_watchers": [
+          {
+            "email": "observador.final@exemplo.com",
+            "kind": "on_finished"
+          }
+        ]
+      }
+    }
+  ]
+}
+}

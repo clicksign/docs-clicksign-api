@@ -1,7 +1,7 @@
 meta {
-  name: Signature — arquivo S3 + modelo Tavola
+  name: Signature — template
   type: http
-  seq: 25
+  seq: 28
 }
 
 post {
@@ -12,21 +12,15 @@ post {
 
 body:json {
 {
-  "name": "Proposta Crédito — arquivo S3 + template",
+  "name": "Proposta Crédito — template",
   "steps": [
     {
       "context": {
         "documents": [
           {
-            "filename": "anexo.pdf",
-            "kind": "file",
-            "s3_bucket": "meu-bucket",
-            "s3_key": "caminho/para/anexo.pdf"
-          },
-          {
-            "filename": "contrato.docx",
+            "filename": "contrato-proposta.docx",
             "kind": "template",
-            "template_key": "uuid-do-modelo-tavola"
+            "template_key": "uuid-do-modelo"
           }
         ],
         "settings": {
