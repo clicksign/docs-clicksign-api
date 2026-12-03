@@ -810,6 +810,7 @@
 				{
 					"name": "Atualiza metadados da versão (ex.: is_active)",
 					"request": {
+						"description": "O PUT atualiza só as chaves enviadas: este exemplo altera apenas is_active e mantém settings e fields como estão.",
 						"method": "PUT",
 						"header": [
 							{
@@ -840,7 +841,7 @@
 						},
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"settings\": {\n    \"title\": \"Atualização de contato\",\n    \"subtitle\": \"Por favor, confirme os dados de contato.\",\n    \"finish_title\": \"Atualização de dados concluída!\",\n    \"finish_subtitle\": \"Em breve nossa equipe entrará em contato.\",\n    \"finish_info\": \"Visite nosso site para mais informações.\",\n    \"steps\": {\n      \"0\": \"Informações pessoais\",\n      \"1\": \"Informações de contato\",\n      \"2\": \"Informações de endereço\"\n    }\n  },\n  \"fields\": [\n    {\n      \"label\": \"Full name\",\n      \"type\": \"text\",\n      \"placeholder\": \"Type your full name\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 1\n    },\n    {\n      \"label\": \"Email\",\n      \"type\": \"email\",\n      \"placeholder\": \"name@company.com\",\n      \"required\": true,\n      \"step\": 1,\n      \"order\": 2\n    },\n    {\n      \"key\": \"cep_principal\",\n      \"label\": \"ZIP code\",\n      \"type\": \"cep\",\n      \"placeholder\": \"00000-000\",\n      \"required\": true,\n      \"step\": 2,\n      \"order\": 3,\n      \"options\": {\n        \"fields\": [\n          {\n            \"label\": \"Street address\",\n            \"attribute_type\": \"street\",\n            \"required\": true\n          },\n          {\n            \"label\": \"State\",\n            \"attribute_type\": \"state\",\n            \"required\": true\n          },\n          {\n            \"label\": \"City\",\n            \"attribute_type\": \"city\"\n          },\n          {\n            \"label\": \"Neighborhood\",\n            \"attribute_type\": \"neighborhood\"\n          },\n          {\n            \"label\": \"Number\",\n            \"attribute_type\": \"number\"\n          },\n          {\n            \"label\": \"Complement\",\n            \"attribute_type\": \"complement\"\n          }\n        ]\n      }\n    },\n    {\n      \"label\": \"Shipping method\",\n      \"type\": \"radio-group\",\n      \"placeholder\": \"Choose a shipping method\",\n      \"required\": false,\n      \"step\": 2,\n      \"order\": 6,\n      \"options\": {\n        \"other\": true,\n        \"values\": [\n          {\n            \"label\": \"SEDEX\",\n            \"value\": \"SEDEX\"\n          },\n          {\n            \"label\": \"Retirar presencialmente\",\n            \"value\": \"RETIRAR\"\n          },\n          {\n            \"label\": \"PAC\",\n            \"value\": \"PAC\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+							"raw": "{\n  \"is_active\": false\n}",
 							"options": {
 								"raw": {
 									"language": "json"
