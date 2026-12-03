@@ -1681,6 +1681,60 @@
     },
     {
       "_type": "request",
+      "_id": "req_facematch_verify",
+      "parentId": "fld_3a6a06bd110a43dcb95296c0942734a6",
+      "name": "Verify — facematch",
+      "description": "Facematch roda em segundo plano, sem captura para o consumidor: compara a selfie (liveness, biometric_behavior ou identity_biometrics) com o documento (documentscopy) dos steps verify anteriores da mesma execução. Sem esses dois steps antes, o step facematch falha. Só funciona com facematch habilitado no ambiente.",
+      "url": "https://{{host}}/api/v1/flows",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Proposta Crédito — verify liveness + documentscopy + facematch\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"authentication\": \"liveness\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"authentication\": \"documentscopy\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"authentication\": \"facematch\"\n      },\n      \"type\": \"verify\"\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "{{ access_token }}" }
+      ],
+      "authentication": { "type": "apikey", "disabled": false, "key": "Authorization", "value": "{{ access_token }}", "addTo": "header" },
+      "metaSortKey": 1000000000018.4,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_type": "request",
+      "_id": "req_facematch_condicional",
+      "parentId": "fld_3a6a06bd110a43dcb95296c0942734a6",
+      "name": "Condicional — identity_biometrics + kyc + documentscopy + facematch",
+      "description": "Documentoscopia e facematch só executam se o KYC retornar review. Quando o KYC aprova, os dois steps são pulados e a execução segue para a assinatura. A condição é avaliada pelo Runner.",
+      "url": "https://{{host}}/api/v1/flows",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Proposta Crédito — identity_biometrics + kyc + documentscopy + facematch\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"authentication\": \"identity_biometrics\",\n        \"result_policy\": \"passthrough\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"type\": \"customer\"\n      },\n      \"type\": \"kyc\"\n    },\n    {\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"review\"\n      },\n      \"context\": {\n        \"authentication\": \"documentscopy\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"review\"\n      },\n      \"context\": {\n        \"authentication\": \"facematch\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "{{ access_token }}" }
+      ],
+      "authentication": { "type": "apikey", "disabled": false, "key": "Authorization", "value": "{{ access_token }}", "addTo": "header" },
+      "metaSortKey": 1000000000018.5,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_type": "request",
       "_id": "req_a839e107747f41bab0bc6235f4236e0b",
       "parentId": "fld_3a6a06bd110a43dcb95296c0942734a6",
       "name": "Verify — instructions",
