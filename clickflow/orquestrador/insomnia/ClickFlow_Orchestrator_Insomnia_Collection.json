@@ -784,7 +784,7 @@
       "_id": "req_b7e4c1a09f2d4e6b8a3c5d7e9f014263",
       "parentId": "fld_3a6a06bd110a43dcb95296c0942734a6",
       "name": "Form — Injeção de dado do disparo no formulário",
-      "description": "",
+      "description": "Para variável, o `value` é só `{{chave}}`. `{{person_name}}` vem do contato. `{{order_id}}` vem do `context` do disparo. `\"Pedido {{order_id}}\"` não interpola.",
       "url": "https://{{host}}/api/v1/flows",
       "method": "POST",
       "body": {
@@ -1630,7 +1630,7 @@
       "_id": "req_documentscopy_kyc",
       "parentId": "fld_3a6a06bd110a43dcb95296c0942734a6",
       "name": "KYC — documentscopy + kyc (CPF)",
-      "description": "Com passthrough, o KYC usa a captura da documentoscopia.",
+      "description": "O KYC usa a captura da documentoscopia. Com passthrough, a reprovação da documentoscopia conclui a etapa de verify e a execução segue para o KYC.",
       "url": "https://{{host}}/api/v1/flows",
       "method": "POST",
       "body": {

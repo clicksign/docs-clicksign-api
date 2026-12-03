@@ -564,6 +564,7 @@
 								"execute"
 							]
 						},
+						"description": "Canal email (disparo, não de jornada): comportamento de web, mais o envio de um e-mail com o web_url ao contato. contact.person_email obrigatório; sem ele a resposta é 400 e a execução não nasce. O resultado do envio vem em email_outbound, separado do status da execução.",
 						"body": {
 							"mode": "raw",
 							"raw": "{\n  \"channel\": \"email\",\n  \"contact\": {\n    \"person_name\": \"Maria da Silva\",\n    \"person_email\": \"maria@exemplo.com\"\n  }\n}",

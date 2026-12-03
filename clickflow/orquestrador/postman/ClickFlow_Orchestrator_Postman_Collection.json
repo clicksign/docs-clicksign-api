@@ -1024,6 +1024,7 @@
 						{
 							"name": "Form — Injeção de dado do disparo no formulário",
 							"request": {
+								"description": "Para variável, o `value` é só `{{chave}}`. `{{person_name}}` vem do contato. `{{order_id}}` vem do `context` do disparo. `\"Pedido {{order_id}}\"` não interpola.",
 								"method": "POST",
 								"header": [
 									{
@@ -2288,6 +2289,7 @@
 						{
 							"name": "Verify — documentscopy",
 							"request": {
+								"description": "Documentoscopia. Nome e CPF são opcionais.",
 								"method": "POST",
 								"header": [
 									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
@@ -2306,6 +2308,7 @@
 						{
 							"name": "KYC — documentscopy + kyc (CPF)",
 							"request": {
+								"description": "O KYC usa a captura da documentoscopia. Com passthrough, a reprovação da documentoscopia conclui a etapa de verify e a execução segue para o KYC.",
 								"method": "POST",
 								"header": [
 									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
@@ -2324,6 +2327,7 @@
 						{
 							"name": "Condition — form só se o KYC aprovar",
 							"request": {
+								"description": "Sem correspondência, o form fecha como completed e não executa.",
 								"method": "POST",
 								"header": [
 									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
