@@ -420,7 +420,7 @@
         "value": "{{ access_token }}",
         "addTo": "header"
       },
-      "metaSortKey": 1000000000004,
+      "metaSortKey": 1000000000004.25,
       "isPrivate": false,
       "settingStoreCookies": true,
       "settingSendCookies": true,

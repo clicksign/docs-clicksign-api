@@ -2340,44 +2340,6 @@
 							"response": []
 						},
 						{
-							"name": "Verify — facematch",
-							"request": {
-								"description": "Facematch roda em segundo plano, sem captura para o consumidor: compara a selfie (liveness, biometric_behavior ou identity_biometrics) com o documento (documentscopy) dos steps verify anteriores da mesma execução. Sem esses dois steps antes, o step facematch falha. Só funciona com facematch habilitado no ambiente.",
-								"method": "POST",
-								"header": [
-									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
-									{ "key": "Content-Type", "value": "application/json", "type": "text" }
-								],
-								"url": { "raw": "https://{{host}}/api/v1/flows", "protocol": "https", "host": ["{{host}}"], "path": ["api", "v1", "flows"] },
-								"body": {
-									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — verify liveness + documentscopy + facematch\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"authentication\": \"liveness\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"authentication\": \"documentscopy\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"authentication\": \"facematch\"\n      },\n      \"type\": \"verify\"\n    }\n  ]\n}",
-									"options": { "raw": { "language": "json" } }
-								},
-								"auth": { "type": "apikey", "apikey": [ { "key": "key", "value": "Authorization", "type": "string" }, { "key": "value", "value": "{{access_token}}", "type": "string" }, { "key": "in", "value": "header", "type": "string" } ] }
-							},
-							"response": []
-						},
-						{
-							"name": "Condicional — identity_biometrics + kyc + documentscopy + facematch",
-							"request": {
-								"description": "Documentoscopia e facematch só executam se o KYC retornar review. Quando o KYC aprova, os dois steps são pulados e a execução segue para a assinatura. A condição é avaliada pelo Runner.",
-								"method": "POST",
-								"header": [
-									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
-									{ "key": "Content-Type", "value": "application/json", "type": "text" }
-								],
-								"url": { "raw": "https://{{host}}/api/v1/flows", "protocol": "https", "host": ["{{host}}"], "path": ["api", "v1", "flows"] },
-								"body": {
-									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — identity_biometrics + kyc + documentscopy + facematch\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"authentication\": \"identity_biometrics\",\n        \"result_policy\": \"passthrough\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"type\": \"customer\"\n      },\n      \"type\": \"kyc\"\n    },\n    {\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"review\"\n      },\n      \"context\": {\n        \"authentication\": \"documentscopy\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"review\"\n      },\n      \"context\": {\n        \"authentication\": \"facematch\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
-									"options": { "raw": { "language": "json" } }
-								},
-								"auth": { "type": "apikey", "apikey": [ { "key": "key", "value": "Authorization", "type": "string" }, { "key": "value", "value": "{{access_token}}", "type": "string" }, { "key": "in", "value": "header", "type": "string" } ] }
-							},
-							"response": []
-						},
-						{
 							"name": "Verify — instructions",
 							"request": {
 								"description": "Omitir instructions exibe a tela de instruções. Só false explícito oculta.",
@@ -2615,6 +2577,44 @@
 										}
 									]
 								}
+							},
+							"response": []
+						},
+						{
+							"name": "Verify — facematch",
+							"request": {
+								"description": "Facematch roda em segundo plano, sem captura para o consumidor: compara a selfie (liveness, biometric_behavior ou identity_biometrics) com o documento (documentscopy) dos steps verify anteriores da mesma execução. Sem esses dois steps antes, o step facematch falha. Só funciona com facematch habilitado no ambiente.",
+								"method": "POST",
+								"header": [
+									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
+									{ "key": "Content-Type", "value": "application/json", "type": "text" }
+								],
+								"url": { "raw": "https://{{host}}/api/v1/flows", "protocol": "https", "host": ["{{host}}"], "path": ["api", "v1", "flows"] },
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Proposta Crédito — verify liveness + documentscopy + facematch\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"authentication\": \"liveness\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"authentication\": \"documentscopy\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"authentication\": \"facematch\"\n      },\n      \"type\": \"verify\"\n    }\n  ]\n}",
+									"options": { "raw": { "language": "json" } }
+								},
+								"auth": { "type": "apikey", "apikey": [ { "key": "key", "value": "Authorization", "type": "string" }, { "key": "value", "value": "{{access_token}}", "type": "string" }, { "key": "in", "value": "header", "type": "string" } ] }
+							},
+							"response": []
+						},
+						{
+							"name": "Condicional — identity_biometrics + kyc + documentscopy + facematch",
+							"request": {
+								"description": "Documentoscopia e facematch só executam se o KYC retornar review. Quando o KYC aprova, os dois steps são pulados e a execução segue para a assinatura. A condição é avaliada pelo Runner.",
+								"method": "POST",
+								"header": [
+									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
+									{ "key": "Content-Type", "value": "application/json", "type": "text" }
+								],
+								"url": { "raw": "https://{{host}}/api/v1/flows", "protocol": "https", "host": ["{{host}}"], "path": ["api", "v1", "flows"] },
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Proposta Crédito — identity_biometrics + kyc + documentscopy + facematch\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"authentication\": \"identity_biometrics\",\n        \"result_policy\": \"passthrough\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"type\": \"customer\"\n      },\n      \"type\": \"kyc\"\n    },\n    {\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"review\"\n      },\n      \"context\": {\n        \"authentication\": \"documentscopy\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"review\"\n      },\n      \"context\": {\n        \"authentication\": \"facematch\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"options": { "raw": { "language": "json" } }
+								},
+								"auth": { "type": "apikey", "apikey": [ { "key": "key", "value": "Authorization", "type": "string" }, { "key": "value", "value": "{{access_token}}", "type": "string" }, { "key": "in", "value": "header", "type": "string" } ] }
 							},
 							"response": []
 						}
