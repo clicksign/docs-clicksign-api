@@ -232,6 +232,7 @@
 				{
 					"name": "Atualiza os metadados do formulário",
 					"request": {
+						"description": "Campos omitidos ou vazios não alteram nada. `callback_url` não é removido por PUT: vazio ou `null` mantém o valor salvo.",
 						"method": "PUT",
 						"header": [
 							{
@@ -519,6 +520,7 @@
 				{
 					"name": "Atualiza contexto, expires_at ou callback_url do run",
 					"request": {
+						"description": "`context` é obrigatório e substitui o anterior (para remover um pré-preenchimento, omita a chave).\n`callback_url` omitido mantém o valor atual; string vazia remove.\n`access_verification` omitido mantém a configuração; se enviado, substitui o objeto e o run volta para `access_verification_required`.\nRun `done` retorna 409.",
 						"method": "PUT",
 						"header": [
 							{
@@ -549,7 +551,7 @@
 						},
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"context\": {\n    \"nome-completo-59661f5fe933\": {\n      \"value\": \"John Doe\",\n      \"read_only\": false\n    },\n    \"whatsapp-f9c2322fcc74\": {\n      \"value\": \"48999999999\",\n      \"read_only\": false\n    },\n    \"email-6679641e7540\": {\n      \"value\": \"john.doe@developer.com\",\n      \"read_only\": true\n    }\n  },\n  \"expires_at\": \"2026-12-31T23:59:59Z\",\n  \"callback_url\": \"https://erp.cliente.com/callback\",\n  \"access_verification\": {\n    \"label\": \"Informe o seu CPF para prosseguir\",\n    \"expected_value\": \"588.843.362-44\",\n    \"mask_percentage\": 90\n  }\n}",
+							"raw": "{\n  \"context\": {\n    \"nome-completo-59661f5fe933\": {\n      \"value\": \"John Doe\",\n      \"read_only\": false\n    },\n    \"whatsapp-f9c2322fcc74\": {\n      \"value\": \"48999999999\",\n      \"read_only\": false\n    },\n    \"email-6679641e7540\": {\n      \"value\": \"john.doe@developer.com\",\n      \"read_only\": true\n    }\n  },\n  \"expires_at\": \"2027-12-31T23:59:59Z\",\n  \"callback_url\": \"https://erp.cliente.com/callback\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -810,6 +812,7 @@
 				{
 					"name": "Atualiza metadados da versão (ex.: is_active)",
 					"request": {
+						"description": "O PUT atualiza só as chaves enviadas: este exemplo altera apenas is_active e mantém settings e fields como estão.\nEnviar `fields` substitui a lista inteira e regenera as keys dos campos; enviar `settings` substitui o objeto inteiro.",
 						"method": "PUT",
 						"header": [
 							{
@@ -840,7 +843,7 @@
 						},
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"settings\": {\n    \"title\": \"Atualização de contato\",\n    \"subtitle\": \"Por favor, confirme os dados de contato.\",\n    \"finish_title\": \"Atualização de dados concluída!\",\n    \"finish_subtitle\": \"Em breve nossa equipe entrará em contato.\",\n    \"finish_info\": \"Visite nosso site para mais informações.\",\n    \"steps\": {\n      \"0\": \"Informações pessoais\",\n      \"1\": \"Informações de contato\",\n      \"2\": \"Informações de endereço\"\n    }\n  },\n  \"fields\": [\n    {\n      \"label\": \"Full name\",\n      \"type\": \"text\",\n      \"placeholder\": \"Type your full name\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 1\n    },\n    {\n      \"label\": \"Email\",\n      \"type\": \"email\",\n      \"placeholder\": \"name@company.com\",\n      \"required\": true,\n      \"step\": 1,\n      \"order\": 2\n    },\n    {\n      \"key\": \"cep_principal\",\n      \"label\": \"ZIP code\",\n      \"type\": \"cep\",\n      \"placeholder\": \"00000-000\",\n      \"required\": true,\n      \"step\": 2,\n      \"order\": 3,\n      \"options\": {\n        \"fields\": [\n          {\n            \"label\": \"Street address\",\n            \"attribute_type\": \"street\",\n            \"required\": true\n          },\n          {\n            \"label\": \"State\",\n            \"attribute_type\": \"state\",\n            \"required\": true\n          },\n          {\n            \"label\": \"City\",\n            \"attribute_type\": \"city\"\n          },\n          {\n            \"label\": \"Neighborhood\",\n            \"attribute_type\": \"neighborhood\"\n          },\n          {\n            \"label\": \"Number\",\n            \"attribute_type\": \"number\"\n          },\n          {\n            \"label\": \"Complement\",\n            \"attribute_type\": \"complement\"\n          }\n        ]\n      }\n    },\n    {\n      \"label\": \"Shipping method\",\n      \"type\": \"radio-group\",\n      \"placeholder\": \"Choose a shipping method\",\n      \"required\": false,\n      \"step\": 2,\n      \"order\": 6,\n      \"options\": {\n        \"other\": true,\n        \"values\": [\n          {\n            \"label\": \"SEDEX\",\n            \"value\": \"SEDEX\"\n          },\n          {\n            \"label\": \"Retirar presencialmente\",\n            \"value\": \"RETIRAR\"\n          },\n          {\n            \"label\": \"PAC\",\n            \"value\": \"PAC\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+							"raw": "{\n  \"is_active\": false\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2138,6 +2141,68 @@
 								"body": {
 									"mode": "raw",
 									"raw": "{\n  \"settings\": {\n    \"title\": \"Atualização de contato\",\n    \"subtitle\": \"Por favor, confirme os dados de contato.\",\n    \"finish_title\": \"Atualização de dados concluída!\",\n    \"finish_subtitle\": \"Em breve nossa equipe entrará em contato.\",\n    \"finish_info\": \"Visite nosso site para mais informações.\"\n  },\n  \"fields\": [\n    {\n      \"label\": \"Plan\",\n      \"type\": \"select\",\n      \"placeholder\": \"Choose your plan\",\n      \"help_balloon\": \"A seleção pode exibir ou ocultar outros campos.\",\n      \"required\": true,\n      \"order\": 1,\n      \"step\": 0,\n      \"options\": {\n        \"values\": [\n          {\n            \"label\": \"Full\",\n            \"value\": \"FULL\"\n          },\n          {\n            \"label\": \"Basic\",\n            \"value\": \"BASIC\"\n          }\n        ]\n      },\n      \"conditions\": [\n        {\n          \"action\": \"show\",\n          \"operator\": \"equal\",\n          \"fields\": [\n            \"Plan details\"\n          ],\n          \"value\": \"FULL\"\n        }\n      ]\n    },\n    {\n      \"label\": \"Plan details\",\n      \"type\": \"text\",\n      \"placeholder\": \"Describe coverage needs\",\n      \"help_balloon\": \"Exibido quando o plano selecionado for \\\"Full\\\".\",\n      \"required\": false,\n      \"order\": 2,\n      \"step\": 0\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{access_token}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Chaves externas no webhook",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{access_token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://{{host}}/api/v1/forms/{{form_key}}/versions",
+									"protocol": "https",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"forms",
+										"{{form_key}}",
+										"versions"
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"settings\": {\n    \"title\": \"Cadastro de cliente\",\n    \"subtitle\": \"Preencha os dados abaixo.\",\n    \"finish_title\": \"Cadastro recebido\",\n    \"finish_subtitle\": \"Obrigado pelo envio.\"\n  },\n  \"fields\": [\n    {\n      \"label\": \"Nome completo\",\n      \"type\": \"text\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 1,\n      \"placeholder\": \"Nome completo do cliente\",\n      \"external_key\": \"customer_full_name\"\n    },\n    {\n      \"label\": \"Email\",\n      \"type\": \"email\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 2,\n      \"placeholder\": \"nome@empresa.com\",\n      \"external_key\": \"customer_email\"\n    },\n    {\n      \"label\": \"Whatsapp\",\n      \"type\": \"phone_number\",\n      \"required\": true,\n      \"step\": 1,\n      \"order\": 3\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"

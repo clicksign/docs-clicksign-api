@@ -20,11 +20,14 @@ Na raiz também está `Clicksign_Insomnia_Expert_Collection.json`, com as APIs 1
 
 Os arquivos de ClickFlow e ClickForm seguem o nome técnico da API. Na documentação do produto, ClickForm é o Módulo de Coleta de Dados (step `form`). ClickFlow Orchestrator é o Orquestrador e ClickFlow Runner é o Executor.
 
-**Hosts sandbox (padrão) de ClickFlow e ClickForm:**
+**Hosts de ClickFlow e ClickForm (sandbox é o padrão):**
 
-- Orchestrator: `clickflow-sandbox.clicksign.com`
-- Runner: `clickflow-runner-sandbox.clicksign.com`
-- Form: `clickform-sandbox.clicksign.com`
+- Orchestrator (sandbox): `clickflow-sandbox.clicksign.com`
+- Orchestrator (produção): `clickflow.clicksign.com`
+- Runner (sandbox): `clickflow-runner-sandbox.clicksign.com`
+- Runner (produção): `clickflow-runner.clicksign.com`
+- Form (sandbox): `clickform-sandbox.clicksign.com`
+- Form (produção): `clickform.clicksign.com`
 - Aceite e Notificação (sandbox): `app-acceptance-sandbox.clicksign.com`
 - Aceite e Notificação (produção): `app-acceptance.clicksign.com`
 

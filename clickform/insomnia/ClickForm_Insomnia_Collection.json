@@ -242,7 +242,7 @@
       "_id": "req_8286326907144104852d21b915a4712b",
       "parentId": "fld_7a34e5d776fc496cba691fb61c20d50b",
       "name": "Atualiza os metadados do formulário",
-      "description": "",
+      "description": "Campos omitidos ou vazios não alteram nada. `callback_url` não é removido por PUT: vazio ou `null` mantém o valor salvo.",
       "url": "https://{{host}}/api/v1/forms/{{form_key}}",
       "method": "PUT",
       "body": {
@@ -438,12 +438,12 @@
       "_id": "req_512aeb268ee947d5a4b687f8ac628403",
       "parentId": "fld_4e368de0c57b4c528af804a4434cbd4e",
       "name": "Atualiza contexto, expires_at ou callback_url do run",
-      "description": "",
+      "description": "`context` é obrigatório e substitui o anterior (para remover um pré-preenchimento, omita a chave).\n`callback_url` omitido mantém o valor atual; string vazia remove.\n`access_verification` omitido mantém a configuração; se enviado, substitui o objeto e o run volta para `access_verification_required`.\nRun `done` retorna 409.",
       "url": "https://{{host}}/api/v1/versions/{{version_key}}/runs/{{run_key}}",
       "method": "PUT",
       "body": {
         "mimeType": "application/json",
-        "text": "{\n  \"context\": {\n    \"nome-completo-59661f5fe933\": {\n      \"value\": \"John Doe\",\n      \"read_only\": false\n    },\n    \"whatsapp-f9c2322fcc74\": {\n      \"value\": \"48999999999\",\n      \"read_only\": false\n    },\n    \"email-6679641e7540\": {\n      \"value\": \"john.doe@developer.com\",\n      \"read_only\": true\n    }\n  },\n  \"expires_at\": \"2026-12-31T23:59:59Z\",\n  \"callback_url\": \"https://erp.cliente.com/callback\",\n  \"access_verification\": {\n    \"label\": \"Informe o seu CPF para prosseguir\",\n    \"expected_value\": \"588.843.362-44\",\n    \"mask_percentage\": 90\n  }\n}"
+        "text": "{\n  \"context\": {\n    \"nome-completo-59661f5fe933\": {\n      \"value\": \"John Doe\",\n      \"read_only\": false\n    },\n    \"whatsapp-f9c2322fcc74\": {\n      \"value\": \"48999999999\",\n      \"read_only\": false\n    },\n    \"email-6679641e7540\": {\n      \"value\": \"john.doe@developer.com\",\n      \"read_only\": true\n    }\n  },\n  \"expires_at\": \"2027-12-31T23:59:59Z\",\n  \"callback_url\": \"https://erp.cliente.com/callback\"\n}"
       },
       "parameters": [],
       "headers": [
@@ -634,12 +634,12 @@
       "_id": "req_d2c4c10013ca444ca1c2c1c12d21ba1b",
       "parentId": "fld_eb7ed4b72aa84f34bc95fe2cf0ca494e",
       "name": "Atualiza metadados da versão (ex.: is_active)",
-      "description": "",
+      "description": "O PUT atualiza só as chaves enviadas: este exemplo altera apenas is_active e mantém settings e fields como estão.\nEnviar `fields` substitui a lista inteira e regenera as keys dos campos; enviar `settings` substitui o objeto inteiro.",
       "url": "https://{{host}}/api/v1/forms/{{form_key}}/versions/{{version_key}}",
       "method": "PUT",
       "body": {
         "mimeType": "application/json",
-        "text": "{\n  \"settings\": {\n    \"title\": \"Atualização de contato\",\n    \"subtitle\": \"Por favor, confirme os dados de contato.\",\n    \"finish_title\": \"Atualização de dados concluída!\",\n    \"finish_subtitle\": \"Em breve nossa equipe entrará em contato.\",\n    \"finish_info\": \"Visite nosso site para mais informações.\",\n    \"steps\": {\n      \"0\": \"Informações pessoais\",\n      \"1\": \"Informações de contato\",\n      \"2\": \"Informações de endereço\"\n    }\n  },\n  \"fields\": [\n    {\n      \"label\": \"Full name\",\n      \"type\": \"text\",\n      \"placeholder\": \"Type your full name\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 1\n    },\n    {\n      \"label\": \"Email\",\n      \"type\": \"email\",\n      \"placeholder\": \"name@company.com\",\n      \"required\": true,\n      \"step\": 1,\n      \"order\": 2\n    },\n    {\n      \"key\": \"cep_principal\",\n      \"label\": \"ZIP code\",\n      \"type\": \"cep\",\n      \"placeholder\": \"00000-000\",\n      \"required\": true,\n      \"step\": 2,\n      \"order\": 3,\n      \"options\": {\n        \"fields\": [\n          {\n            \"label\": \"Street address\",\n            \"attribute_type\": \"street\",\n            \"required\": true\n          },\n          {\n            \"label\": \"State\",\n            \"attribute_type\": \"state\",\n            \"required\": true\n          },\n          {\n            \"label\": \"City\",\n            \"attribute_type\": \"city\"\n          },\n          {\n            \"label\": \"Neighborhood\",\n            \"attribute_type\": \"neighborhood\"\n          },\n          {\n            \"label\": \"Number\",\n            \"attribute_type\": \"number\"\n          },\n          {\n            \"label\": \"Complement\",\n            \"attribute_type\": \"complement\"\n          }\n        ]\n      }\n    },\n    {\n      \"label\": \"Shipping method\",\n      \"type\": \"radio-group\",\n      \"placeholder\": \"Choose a shipping method\",\n      \"required\": false,\n      \"step\": 2,\n      \"order\": 6,\n      \"options\": {\n        \"other\": true,\n        \"values\": [\n          {\n            \"label\": \"SEDEX\",\n            \"value\": \"SEDEX\"\n          },\n          {\n            \"label\": \"Retirar presencialmente\",\n            \"value\": \"RETIRAR\"\n          },\n          {\n            \"label\": \"PAC\",\n            \"value\": \"PAC\"\n          }\n        ]\n      }\n    }\n  ]\n}"
+        "text": "{\n  \"is_active\": false\n}"
       },
       "parameters": [],
       "headers": [
@@ -1486,6 +1486,45 @@
         "addTo": "header"
       },
       "metaSortKey": 1000000000019,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_type": "request",
+      "_id": "req_1a27b4b280bb51e5c992249d21a168f9",
+      "parentId": "fld_c9d6bb0fded04d1698a97b2f35aaeeb8",
+      "name": "Chaves externas no webhook",
+      "description": "",
+      "url": "https://{{host}}/api/v1/forms/{{form_key}}/versions",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"settings\": {\n    \"title\": \"Cadastro de cliente\",\n    \"subtitle\": \"Preencha os dados abaixo.\",\n    \"finish_title\": \"Cadastro recebido\",\n    \"finish_subtitle\": \"Obrigado pelo envio.\"\n  },\n  \"fields\": [\n    {\n      \"label\": \"Nome completo\",\n      \"type\": \"text\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 1,\n      \"placeholder\": \"Nome completo do cliente\",\n      \"external_key\": \"customer_full_name\"\n    },\n    {\n      \"label\": \"Email\",\n      \"type\": \"email\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 2,\n      \"placeholder\": \"nome@empresa.com\",\n      \"external_key\": \"customer_email\"\n    },\n    {\n      \"label\": \"Whatsapp\",\n      \"type\": \"phone_number\",\n      \"required\": true,\n      \"step\": 1,\n      \"order\": 3\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ access_token }}"
+        }
+      ],
+      "authentication": {
+        "type": "apikey",
+        "disabled": false,
+        "key": "Authorization",
+        "value": "{{ access_token }}",
+        "addTo": "header"
+      },
+      "metaSortKey": 1000000000020,
       "isPrivate": false,
       "settingStoreCookies": true,
       "settingSendCookies": true,

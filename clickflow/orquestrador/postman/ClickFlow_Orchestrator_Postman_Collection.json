@@ -722,8 +722,8 @@
 					"item": [
 						{
 							"name": "Consent",
-							"description": "A mensagem inicial sai no WhatsApp em qualquer canal do disparo e exige telefone. Sem expiration_time, o aceite expira em 2 horas.",
 							"request": {
+								"description": "A mensagem inicial sai no WhatsApp em qualquer canal do disparo e exige telefone. Sem expiration_time, o aceite expira em 2 horas.",
 								"method": "POST",
 								"header": [
 									{
@@ -1024,6 +1024,7 @@
 						{
 							"name": "Form — Injeção de dado do disparo no formulário",
 							"request": {
+								"description": "Para variável, o `value` é só `{{chave}}`. `{{person_name}}` vem do contato. `{{order_id}}` vem do `context` do disparo. `\"Pedido {{order_id}}\"` não interpola.",
 								"method": "POST",
 								"header": [
 									{
@@ -1205,8 +1206,8 @@
 						},
 						{
 							"name": "Signature — template + configurações do envelope",
-							"description": "deadline_at inteiro vai de 1 a 90 dias. Acima de 90, zero, negativo ou quebrado, a publicação recusa. Omitido, a Assinatura usa o prazo padrão de 90 dias. O inteiro vira hoje em UTC mais esses dias.",
 							"request": {
+								"description": "deadline_at inteiro vai de 1 a 90 dias. Acima de 90, zero, negativo ou quebrado, a publicação recusa. Omitido, a Assinatura usa o prazo padrão de 90 dias. O inteiro vira hoje em UTC mais esses dias.",
 								"method": "POST",
 								"header": [
 									{
@@ -1234,7 +1235,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com configurações do envelope\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"{{person_name}}_settings.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"auto_close\": false,\n          \"block_after_refusal\": false,\n          \"deadline_at\": 30,\n          \"default_message\": \"Documento referente a {{data-contrato-d0349c5e8e90}}.\",\n          \"default_subject\": \"Assine seu documento, {{person_name}}\",\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\",\n          \"locale\": \"en-US\",\n          \"name\": \"Envelope {{person_name}} — {{data-contrato-d0349c5e8e90}}\",\n          \"remind_interval\": \"2\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com configurações do envelope\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"{{person_name}}_settings.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"auto_close\": false,\n          \"block_after_refusal\": false,\n          \"deadline_at\": 30,\n          \"default_message\": \"Documento referente a {{data-contrato-d0349c5e8e90}}.\",\n          \"default_subject\": \"Assine seu documento, {{person_name}}\",\n          \"folder_key\": \"uuid-da-pasta\",\n          \"locale\": \"en-US\",\n          \"name\": \"Envelope {{person_name}} — {{data-contrato-d0349c5e8e90}}\",\n          \"remind_interval\": \"2\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1294,7 +1295,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato-proposta.pdf\",\n            \"kind\": \"file\",\n            \"s3_bucket\": \"meu-bucket\",\n            \"s3_key\": \"caminho/para/contrato.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato-proposta.pdf\",\n            \"kind\": \"file\",\n            \"s3_bucket\": \"meu-bucket\",\n            \"s3_key\": \"caminho/para/contrato.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"uuid-da-pasta\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1354,7 +1355,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — form + signature com filename\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"doc_{{person_name}}_{{field-key-do-version}}.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\",\n          \"name\": \"Envelope {{person_name}}\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — form + signature com filename\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"doc_{{person_name}}_{{field-key-do-version}}.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"uuid-da-pasta\",\n          \"name\": \"Envelope {{person_name}}\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1414,7 +1415,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — arquivo S3 + template\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"anexo.pdf\",\n            \"kind\": \"file\",\n            \"s3_bucket\": \"meu-bucket\",\n            \"s3_key\": \"caminho/para/anexo.pdf\"\n          },\n          {\n            \"filename\": \"contrato.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — arquivo S3 + template\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"anexo.pdf\",\n            \"kind\": \"file\",\n            \"s3_bucket\": \"meu-bucket\",\n            \"s3_key\": \"caminho/para/anexo.pdf\"\n          },\n          {\n            \"filename\": \"contrato.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"uuid-da-pasta\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1474,7 +1475,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — runner_files\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato.pdf\",\n            \"key\": \"1\",\n            \"kind\": \"runner_files\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — runner_files\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato.pdf\",\n            \"key\": \"1\",\n            \"kind\": \"runner_files\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"uuid-da-pasta\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1534,7 +1535,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com signatários extras\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"{{person_name}}.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\",\n          \"name\": \"Envelope {{person_name}}\"\n        },\n        \"signers\": [\n          {\n            \"auths\": [\n              \"handwritten\"\n            ],\n            \"birthday\": \"2021-07-15\",\n            \"communicate_events\": {\n              \"document_signed\": \"email\",\n              \"signature_reminder\": \"email\",\n              \"signature_request\": \"email\"\n            },\n            \"documentation\": \"34623794024\",\n            \"email\": \"signatario.fixo@mail.com\",\n            \"group\": 1,\n            \"has_documentation\": true,\n            \"location_required_enabled\": true,\n            \"name\": \"Signatário Fixo\",\n            \"phone_number\": \"49999999999\",\n            \"refusable\": false,\n            \"roles\": [\n              \"witness\"\n            ]\n          },\n          {\n            \"auths\": [\n              \"liveness\",\n              \"whatsapp\"\n            ],\n            \"birthday\": \"{{person_birthday}}\",\n            \"documentation\": \"{{person_documentation}}\",\n            \"group\": 2,\n            \"name\": \"{{person_name}}\",\n            \"phone_number\": \"{{phone_number}}\",\n            \"roles\": [\n              \"sign\"\n            ]\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com signatários extras\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"{{person_name}}.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"uuid-da-pasta\",\n          \"name\": \"Envelope {{person_name}}\"\n        },\n        \"signers\": [\n          {\n            \"auths\": [\n              \"handwritten\"\n            ],\n            \"birthday\": \"2021-07-15\",\n            \"communicate_events\": {\n              \"document_signed\": \"email\",\n              \"signature_reminder\": \"email\",\n              \"signature_request\": \"email\"\n            },\n            \"documentation\": \"34623794024\",\n            \"email\": \"signatario.fixo@mail.com\",\n            \"group\": 1,\n            \"has_documentation\": true,\n            \"location_required_enabled\": true,\n            \"name\": \"Signatário Fixo\",\n            \"phone_number\": \"49999999999\",\n            \"refusable\": false,\n            \"roles\": [\n              \"witness\"\n            ]\n          },\n          {\n            \"auths\": [\n              \"liveness\",\n              \"whatsapp\"\n            ],\n            \"birthday\": \"{{person_birthday}}\",\n            \"documentation\": \"{{person_documentation}}\",\n            \"group\": 2,\n            \"name\": \"{{person_name}}\",\n            \"phone_number\": \"{{phone_number}}\",\n            \"roles\": [\n              \"sign\"\n            ]\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1595,7 +1596,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — atributos do signatário da esteira\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"{{person_name}}.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-api-v3\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\",\n          \"name\": \"Envelope {{person_name}}\"\n        },\n        \"signers\": [\n          {\n            \"auths\": [\n              \"liveness\",\n              \"whatsapp\"\n            ],\n            \"birthday\": \"{{person_birthday}}\",\n            \"communicate_events\": {\n              \"document_signed\": \"whatsapp\",\n              \"signature_reminder\": \"email\",\n              \"signature_request\": \"whatsapp\"\n            },\n            \"documentation\": \"{{person_documentation}}\",\n            \"email\": \"{{person_email}}\",\n            \"has_documentation\": true,\n            \"name\": \"{{person_name}}\",\n            \"phone_number\": \"{{phone_number}}\",\n            \"refusable\": false,\n            \"roles\": [\n              \"sign\"\n            ]\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — atributos do signatário da esteira\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"{{person_name}}.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-api-v3\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"uuid-da-pasta\",\n          \"name\": \"Envelope {{person_name}}\"\n        },\n        \"signers\": [\n          {\n            \"auths\": [\n              \"liveness\",\n              \"whatsapp\"\n            ],\n            \"birthday\": \"{{person_birthday}}\",\n            \"communicate_events\": {\n              \"document_signed\": \"whatsapp\",\n              \"signature_reminder\": \"email\",\n              \"signature_request\": \"whatsapp\"\n            },\n            \"documentation\": \"{{person_documentation}}\",\n            \"email\": \"{{person_email}}\",\n            \"has_documentation\": true,\n            \"name\": \"{{person_name}}\",\n            \"phone_number\": \"{{phone_number}}\",\n            \"refusable\": false,\n            \"roles\": [\n              \"sign\"\n            ]\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1702,7 +1703,7 @@
 									}
 								],
 								"url": {
-									"raw": "{\n  \"name\": \"Proposta Crédito — fiador identificado por formulário anterior\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"versao-formulario-fiador\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"{{person_name}}.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-api-v3\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\",\n          \"name\": \"Envelope {{person_name}}\"\n        },\n        \"signers\": [\n          {\n            \"auths\": [\n              \"liveness\",\n              \"whatsapp\"\n            ],\n            \"birthday\": \"{{person_birthday}}\",\n            \"documentation\": \"{{person_documentation}}\",\n            \"group\": 1,\n            \"name\": \"{{person_name}}\",\n            \"phone_number\": \"{{phone_number}}\",\n            \"roles\": [\n              \"sign\"\n            ]\n          },\n          {\n            \"auths\": [\n              \"liveness\",\n              \"whatsapp\"\n            ],\n            \"birthday\": \"{{data-nascimento-fiador}}\",\n            \"documentation\": \"{{cpf-fiador}}\",\n            \"group\": 2,\n            \"name\": \"{{nome-fiador}}\",\n            \"phone_number\": \"{{telefone-fiador}}\",\n            \"roles\": [\n              \"sign\"\n            ]\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "https://{{host}}/api/v1/flows",
 									"protocol": "https",
 									"host": [
 										"{{host}}"
@@ -1715,7 +1716,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — signatário extra com variável do disparo\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"Contrato_{{order_id}}_{{person_name}}.pdf\",\n            \"kind\": \"file\",\n            \"s3_bucket\": \"bucket\",\n            \"s3_key\": \"contrato.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"deadline_at\": 7,\n          \"default_message\": \"Pedido {{order_id}}.\",\n          \"default_subject\": \"Assine, {{person_name}}\",\n          \"name\": \"Envelope {{order_id}} — {{person_name}}\"\n        },\n        \"signers\": [\n          {\n            \"birthday\": \"{{person_birthday}}\",\n            \"documentation\": \"{{person_documentation}}\",\n            \"name\": \"{{person_name}}\",\n            \"phone_number\": \"{{phone_number}}\"\n          },\n          {\n            \"documentation\": \"{{spouse_cpf}}\",\n            \"email\": \"{{spouse_email}}\",\n            \"name\": \"{{spouse_name}}\",\n            \"phone_number\": \"{{spouse_phone}}\"\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — fiador identificado por formulário anterior\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"versao-formulario-fiador\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"{{person_name}}.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-api-v3\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"uuid-da-pasta\",\n          \"name\": \"Envelope {{person_name}}\"\n        },\n        \"signers\": [\n          {\n            \"auths\": [\n              \"liveness\",\n              \"whatsapp\"\n            ],\n            \"birthday\": \"{{person_birthday}}\",\n            \"documentation\": \"{{person_documentation}}\",\n            \"group\": 1,\n            \"name\": \"{{person_name}}\",\n            \"phone_number\": \"{{phone_number}}\",\n            \"roles\": [\n              \"sign\"\n            ]\n          },\n          {\n            \"auths\": [\n              \"liveness\",\n              \"whatsapp\"\n            ],\n            \"birthday\": \"{{data-nascimento-fiador}}\",\n            \"documentation\": \"{{cpf-fiador}}\",\n            \"group\": 2,\n            \"name\": \"{{nome-fiador}}\",\n            \"phone_number\": \"{{telefone-fiador}}\",\n            \"roles\": [\n              \"sign\"\n            ]\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1775,7 +1776,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — template\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato-proposta.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — template\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato-proposta.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"uuid-da-pasta\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1895,7 +1896,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — embedded_signature com anexo do form\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          },\n          {\n            \"field_key\": \"upload-comprovante-abc1\",\n            \"filename\": \"comprovante.pdf\",\n            \"kind\": \"form_attachment\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"embedded_signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — embedded_signature com anexo do form\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          },\n          {\n            \"field_key\": \"upload-comprovante-abc1\",\n            \"filename\": \"comprovante.pdf\",\n            \"kind\": \"form_attachment\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"uuid-da-pasta\"\n        }\n      },\n      \"type\": \"embedded_signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -2015,7 +2016,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com de-para explícito\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato-proposta.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\",\n            \"template_mappings\": {\n              \"CPF_DO_PARTICIPANTE\": \"person-documentation-d0349c5e8e90\",\n              \"NOME_DO_PARTICIPANTE\": \"person-name-4e578ecaa76c\"\n            }\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"1fb29ab8-84c4-4856-be37-5fce0f17c11a\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com de-para explícito\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"version_key\": \"sua-form-version-key\"\n      },\n      \"type\": \"form\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato-proposta.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\",\n            \"template_mappings\": {\n              \"CPF_DO_PARTICIPANTE\": \"person-documentation-d0349c5e8e90\",\n              \"NOME_DO_PARTICIPANTE\": \"person-name-4e578ecaa76c\"\n            }\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"uuid-da-pasta\"\n        }\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -2288,6 +2289,7 @@
 						{
 							"name": "Verify — documentscopy",
 							"request": {
+								"description": "Documentoscopia. Nome e CPF são opcionais.",
 								"method": "POST",
 								"header": [
 									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
@@ -2306,6 +2308,7 @@
 						{
 							"name": "KYC — documentscopy + kyc (CPF)",
 							"request": {
+								"description": "O KYC usa a captura da documentoscopia. Com passthrough, a reprovação da documentoscopia conclui a etapa de verify e a execução segue para o KYC.",
 								"method": "POST",
 								"header": [
 									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
@@ -2324,6 +2327,7 @@
 						{
 							"name": "Condition — form só se o KYC aprovar",
 							"request": {
+								"description": "Sem correspondência, o form fecha como completed e não executa.",
 								"method": "POST",
 								"header": [
 									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
@@ -2340,47 +2344,9 @@
 							"response": []
 						},
 						{
-							"name": "Verify — facematch",
-							"description": "Facematch roda em segundo plano, sem captura para o consumidor: compara a selfie (liveness, biometric_behavior ou identity_biometrics) com o documento (documentscopy) dos steps verify anteriores da mesma execução. Sem esses dois steps antes, o step facematch falha. Só funciona com facematch habilitado no ambiente.",
-							"request": {
-								"method": "POST",
-								"header": [
-									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
-									{ "key": "Content-Type", "value": "application/json", "type": "text" }
-								],
-								"url": { "raw": "https://{{host}}/api/v1/flows", "protocol": "https", "host": ["{{host}}"], "path": ["api", "v1", "flows"] },
-								"body": {
-									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — verify liveness + documentscopy + facematch\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"authentication\": \"liveness\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"authentication\": \"documentscopy\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"authentication\": \"facematch\"\n      },\n      \"type\": \"verify\"\n    }\n  ]\n}",
-									"options": { "raw": { "language": "json" } }
-								},
-								"auth": { "type": "apikey", "apikey": [ { "key": "key", "value": "Authorization", "type": "string" }, { "key": "value", "value": "{{access_token}}", "type": "string" }, { "key": "in", "value": "header", "type": "string" } ] }
-							},
-							"response": []
-						},
-						{
-							"name": "Condicional — identity_biometrics + kyc + documentscopy + facematch",
-							"description": "Documentoscopia e facematch só executam se o KYC retornar review. Quando o KYC aprova, os dois steps são pulados e a execução segue para a assinatura. A condição é avaliada pelo Runner.",
-							"request": {
-								"method": "POST",
-								"header": [
-									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
-									{ "key": "Content-Type", "value": "application/json", "type": "text" }
-								],
-								"url": { "raw": "https://{{host}}/api/v1/flows", "protocol": "https", "host": ["{{host}}"], "path": ["api", "v1", "flows"] },
-								"body": {
-									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — identity_biometrics + kyc + documentscopy + facematch\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"authentication\": \"identity_biometrics\",\n        \"result_policy\": \"passthrough\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"type\": \"customer\"\n      },\n      \"type\": \"kyc\"\n    },\n    {\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"review\"\n      },\n      \"context\": {\n        \"authentication\": \"documentscopy\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"review\"\n      },\n      \"context\": {\n        \"authentication\": \"facematch\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
-									"options": { "raw": { "language": "json" } }
-								},
-								"auth": { "type": "apikey", "apikey": [ { "key": "key", "value": "Authorization", "type": "string" }, { "key": "value", "value": "{{access_token}}", "type": "string" }, { "key": "in", "value": "header", "type": "string" } ] }
-							},
-							"response": []
-						},
-						{
 							"name": "Verify — instructions",
-							"description": "Omitir instructions exibe a tela de instruções. Só false explícito oculta.",
 							"request": {
+								"description": "Omitir instructions exibe a tela de instruções. Só false explícito oculta.",
 								"method": "POST",
 								"header": [
 									{
@@ -2528,7 +2494,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Signature (Embedded) - Dois documentos\",\n  \"steps\": [\n    {\n      \"type\": \"embedded_signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"template\",\n            \"template_key\": \"{{template_key}}\"\n          },\n          {\n            \"kind\": \"template\",\n            \"template_key\": \"{{template_key}}\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Signature (Embedded) - Dois documentos\",\n  \"steps\": [\n    {\n      \"type\": \"embedded_signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          },\n          {\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ]\n      }\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -2588,7 +2554,7 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com observadores\",\n  \"steps\": [\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-api-v3\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"{{folder_key}}\"\n        },\n        \"signature_watchers\": [\n          {\n            \"email\": \"observador.geral@exemplo.com\",\n            \"kind\": \"all_steps\",\n            \"attach_documents_enabled\": true,\n            \"communicate_events\": {\n              \"signature_watcher_document_sent\": \"email\",\n              \"signature_watcher_document_signed\": \"email\",\n              \"signature_watcher_document_deadline\": \"email\",\n              \"signature_watcher_document_canceled\": \"email\",\n              \"signature_watcher_envelope_closed\": \"email\"\n            }\n          },\n          {\n            \"email\": \"observador.final@exemplo.com\",\n            \"kind\": \"on_finished\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Proposta Crédito — assinatura com observadores\",\n  \"steps\": [\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-api-v3\"\n          }\n        ],\n        \"settings\": {\n          \"folder_key\": \"uuid-da-pasta\"\n        },\n        \"signature_watchers\": [\n          {\n            \"email\": \"observador.geral@exemplo.com\",\n            \"kind\": \"all_steps\",\n            \"attach_documents_enabled\": true,\n            \"communicate_events\": {\n              \"signature_watcher_document_sent\": \"email\",\n              \"signature_watcher_document_signed\": \"email\",\n              \"signature_watcher_document_deadline\": \"email\",\n              \"signature_watcher_document_canceled\": \"email\",\n              \"signature_watcher_envelope_closed\": \"email\"\n            }\n          },\n          {\n            \"email\": \"observador.final@exemplo.com\",\n            \"kind\": \"on_finished\"\n          }\n        ]\n      }\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -2615,6 +2581,44 @@
 										}
 									]
 								}
+							},
+							"response": []
+						},
+						{
+							"name": "Verify — facematch",
+							"request": {
+								"description": "Facematch roda em segundo plano, sem captura para o consumidor: compara a selfie (liveness, biometric_behavior ou identity_biometrics) com o documento (documentscopy) dos steps verify anteriores da mesma execução. Sem esses dois steps antes, o step facematch falha. Só funciona com facematch habilitado no ambiente.",
+								"method": "POST",
+								"header": [
+									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
+									{ "key": "Content-Type", "value": "application/json", "type": "text" }
+								],
+								"url": { "raw": "https://{{host}}/api/v1/flows", "protocol": "https", "host": ["{{host}}"], "path": ["api", "v1", "flows"] },
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Proposta Crédito — verify liveness + documentscopy + facematch\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"authentication\": \"liveness\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"authentication\": \"documentscopy\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"authentication\": \"facematch\"\n      },\n      \"type\": \"verify\"\n    }\n  ]\n}",
+									"options": { "raw": { "language": "json" } }
+								},
+								"auth": { "type": "apikey", "apikey": [ { "key": "key", "value": "Authorization", "type": "string" }, { "key": "value", "value": "{{access_token}}", "type": "string" }, { "key": "in", "value": "header", "type": "string" } ] }
+							},
+							"response": []
+						},
+						{
+							"name": "Condicional — identity_biometrics + kyc + documentscopy + facematch",
+							"request": {
+								"description": "Documentoscopia e facematch só executam se o KYC retornar review. Quando o KYC aprova, os dois steps são pulados e a execução segue para a assinatura. A condição é avaliada pelo Runner.",
+								"method": "POST",
+								"header": [
+									{ "key": "Authorization", "value": "{{access_token}}", "type": "text" },
+									{ "key": "Content-Type", "value": "application/json", "type": "text" }
+								],
+								"url": { "raw": "https://{{host}}/api/v1/flows", "protocol": "https", "host": ["{{host}}"], "path": ["api", "v1", "flows"] },
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Proposta Crédito — identity_biometrics + kyc + documentscopy + facematch\",\n  \"steps\": [\n    {\n      \"context\": {\n        \"authentication\": \"identity_biometrics\",\n        \"result_policy\": \"passthrough\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"type\": \"customer\"\n      },\n      \"type\": \"kyc\"\n    },\n    {\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"review\"\n      },\n      \"context\": {\n        \"authentication\": \"documentscopy\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"review\"\n      },\n      \"context\": {\n        \"authentication\": \"facematch\"\n      },\n      \"type\": \"verify\"\n    },\n    {\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo\"\n          }\n        ]\n      },\n      \"type\": \"signature\"\n    }\n  ]\n}",
+									"options": { "raw": { "language": "json" } }
+								},
+								"auth": { "type": "apikey", "apikey": [ { "key": "key", "value": "Authorization", "type": "string" }, { "key": "value", "value": "{{access_token}}", "type": "string" }, { "key": "in", "value": "header", "type": "string" } ] }
 							},
 							"response": []
 						}
