@@ -1493,6 +1493,45 @@
       "settingEncodeUrl": true,
       "settingRebuildPath": true,
       "settingFollowRedirects": "global"
+    },
+    {
+      "_type": "request",
+      "_id": "req_1a27b4b280bb51e5c992249d21a168f9",
+      "parentId": "fld_c9d6bb0fded04d1698a97b2f35aaeeb8",
+      "name": "Chaves externas no webhook",
+      "description": "",
+      "url": "https://{{host}}/api/v1/forms/{{form_key}}/versions",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"settings\": {\n    \"title\": \"Cadastro de cliente\",\n    \"subtitle\": \"Preencha os dados abaixo.\",\n    \"finish_title\": \"Cadastro recebido\",\n    \"finish_subtitle\": \"Obrigado pelo envio.\"\n  },\n  \"fields\": [\n    {\n      \"label\": \"Nome completo\",\n      \"type\": \"text\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 1,\n      \"placeholder\": \"Nome completo do cliente\",\n      \"external_key\": \"customer_full_name\"\n    },\n    {\n      \"label\": \"Email\",\n      \"type\": \"email\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 2,\n      \"placeholder\": \"nome@empresa.com\",\n      \"external_key\": \"customer_email\"\n    },\n    {\n      \"label\": \"Whatsapp\",\n      \"type\": \"phone_number\",\n      \"required\": true,\n      \"step\": 1,\n      \"order\": 3\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ access_token }}"
+        }
+      ],
+      "authentication": {
+        "type": "apikey",
+        "disabled": false,
+        "key": "Authorization",
+        "value": "{{ access_token }}",
+        "addTo": "header"
+      },
+      "metaSortKey": 1000000000020,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
     }
   ]
 }

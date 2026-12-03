@@ -2167,6 +2167,68 @@
 								}
 							},
 							"response": []
+						},
+						{
+							"name": "Chaves externas no webhook",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{access_token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://{{host}}/api/v1/forms/{{form_key}}/versions",
+									"protocol": "https",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"forms",
+										"{{form_key}}",
+										"versions"
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"settings\": {\n    \"title\": \"Cadastro de cliente\",\n    \"subtitle\": \"Preencha os dados abaixo.\",\n    \"finish_title\": \"Cadastro recebido\",\n    \"finish_subtitle\": \"Obrigado pelo envio.\"\n  },\n  \"fields\": [\n    {\n      \"label\": \"Nome completo\",\n      \"type\": \"text\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 1,\n      \"placeholder\": \"Nome completo do cliente\",\n      \"external_key\": \"customer_full_name\"\n    },\n    {\n      \"label\": \"Email\",\n      \"type\": \"email\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 2,\n      \"placeholder\": \"nome@empresa.com\",\n      \"external_key\": \"customer_email\"\n    },\n    {\n      \"label\": \"Whatsapp\",\n      \"type\": \"phone_number\",\n      \"required\": true,\n      \"step\": 1,\n      \"order\": 3\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{access_token}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
 						}
 					]
 				}
