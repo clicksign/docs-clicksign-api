@@ -232,6 +232,7 @@
 				{
 					"name": "Atualiza os metadados do formulário",
 					"request": {
+						"description": "Campos omitidos ou vazios não alteram nada. `callback_url` não é removido por PUT: vazio ou `null` mantém o valor salvo.",
 						"method": "PUT",
 						"header": [
 							{
@@ -519,6 +520,7 @@
 				{
 					"name": "Atualiza contexto, expires_at ou callback_url do run",
 					"request": {
+						"description": "`context` é obrigatório e substitui o anterior (para remover um pré-preenchimento, omita a chave).\n`callback_url` omitido mantém o valor atual; string vazia remove.\n`access_verification` omitido mantém a configuração; se enviado, substitui o objeto e o run volta para `access_verification_required`.\nRun `done` retorna 409.",
 						"method": "PUT",
 						"header": [
 							{
@@ -549,7 +551,7 @@
 						},
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"context\": {\n    \"nome-completo-59661f5fe933\": {\n      \"value\": \"John Doe\",\n      \"read_only\": false\n    },\n    \"whatsapp-f9c2322fcc74\": {\n      \"value\": \"48999999999\",\n      \"read_only\": false\n    },\n    \"email-6679641e7540\": {\n      \"value\": \"john.doe@developer.com\",\n      \"read_only\": true\n    }\n  },\n  \"expires_at\": \"2026-12-31T23:59:59Z\",\n  \"callback_url\": \"https://erp.cliente.com/callback\",\n  \"access_verification\": {\n    \"label\": \"Informe o seu CPF para prosseguir\",\n    \"expected_value\": \"588.843.362-44\",\n    \"mask_percentage\": 90\n  }\n}",
+							"raw": "{\n  \"context\": {\n    \"nome-completo-59661f5fe933\": {\n      \"value\": \"John Doe\",\n      \"read_only\": false\n    },\n    \"whatsapp-f9c2322fcc74\": {\n      \"value\": \"48999999999\",\n      \"read_only\": false\n    },\n    \"email-6679641e7540\": {\n      \"value\": \"john.doe@developer.com\",\n      \"read_only\": true\n    }\n  },\n  \"expires_at\": \"2027-12-31T23:59:59Z\",\n  \"callback_url\": \"https://erp.cliente.com/callback\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -810,7 +812,7 @@
 				{
 					"name": "Atualiza metadados da versão (ex.: is_active)",
 					"request": {
-						"description": "O PUT atualiza só as chaves enviadas: este exemplo altera apenas is_active e mantém settings e fields como estão.",
+						"description": "O PUT atualiza só as chaves enviadas: este exemplo altera apenas is_active e mantém settings e fields como estão.\nEnviar `fields` substitui a lista inteira e regenera as keys dos campos; enviar `settings` substitui o objeto inteiro.",
 						"method": "PUT",
 						"header": [
 							{

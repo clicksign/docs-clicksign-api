@@ -26,12 +26,14 @@ body:json {
       "read_only": true
     }
   },
-  "expires_at": "2026-12-31T23:59:59Z",
-  "callback_url": "https://erp.cliente.com/callback",
-  "access_verification": {
-    "label": "Informe o seu CPF para prosseguir",
-    "expected_value": "588.843.362-44",
-    "mask_percentage": 90
-  }
+  "expires_at": "2027-12-31T23:59:59Z",
+  "callback_url": "https://erp.cliente.com/callback"
 }
+}
+
+docs {
+  `context` é obrigatório e substitui o anterior (para remover um pré-preenchimento, omita a chave).
+  `callback_url` omitido mantém o valor atual; string vazia remove.
+  `access_verification` omitido mantém a configuração; se enviado, substitui o objeto e o run volta para `access_verification_required`.
+  Run `done` retorna 409.
 }
