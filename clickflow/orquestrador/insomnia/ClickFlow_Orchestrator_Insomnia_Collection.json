@@ -1888,6 +1888,123 @@
       "settingEncodeUrl": true,
       "settingRebuildPath": true,
       "settingFollowRedirects": "global"
+    },
+    {
+      "_type": "request",
+      "_id": "req_esteira_pronta_admissao",
+      "parentId": "fld_3a6a06bd110a43dcb95296c0942734a6",
+      "name": "★ Esteira pronta — Admissão (formulário + assinatura com modelo)",
+      "description": "Esteira de admissão em dois steps: o `form` coleta dados pessoais, dependentes e documentos, e o `signature` gera o contrato a partir de um modelo, preenchido com as respostas pelo `template_mappings` (chave do campo do formulário → variável do modelo). Crie antes o formulário (versão em Exemplos de versões) e o modelo na API v3; troque `version_key` e `template_key` pelos seus.",
+      "url": "https://{{host}}/api/v1/flows",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Admissão de colaborador\",\n  \"steps\": [\n    {\n      \"type\": \"form\",\n      \"context\": {\n        \"version_key\": \"uuid-da-versao-do-formulario\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"template\",\n            \"filename\": \"Admissão — {{person_name}}.docx\",\n            \"template_key\": \"uuid-do-modelo-api-v3\",\n            \"template_mappings\": {\n              \"NOME\": \"nome_colaborador\",\n              \"CPF\": \"cpf_colaborador\",\n              \"CARGO\": \"cargo\",\n              \"DATA_INICIO\": \"data_inicio\"\n            }\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Admissão {{person_name}}\",\n          \"deadline_at\": 15,\n          \"remind_interval\": 3,\n          \"locale\": \"pt-BR\"\n        }\n      }\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ access_token }}"
+        }
+      ],
+      "authentication": {
+        "type": "apikey",
+        "disabled": false,
+        "key": "Authorization",
+        "value": "{{ access_token }}",
+        "addTo": "header"
+      },
+      "metaSortKey": 1000000000020,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_type": "request",
+      "_id": "req_esteira_pronta_credito",
+      "parentId": "fld_3a6a06bd110a43dcb95296c0942734a6",
+      "name": "★ Esteira pronta — Crédito (verify + KYC + formulário + assinatura com avalista)",
+      "description": "Esteira de contratação de crédito: `verify` (com `result_policy: passthrough`), `kyc`, `form` e `signature`. O formulário e a assinatura só rodam se o `decision` do step 2 (KYC) for `approved`. O contrato segue em `files` na execução (`runner_files`) e os signatários têm ordem por `group`: o contato assina primeiro e o avalista depois.",
+      "url": "https://{{host}}/api/v1/flows",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Contratação de crédito\",\n  \"steps\": [\n    {\n      \"type\": \"verify\",\n      \"context\": {\n        \"authentication\": \"biometric_behavior\",\n        \"result_policy\": \"passthrough\"\n      }\n    },\n    {\n      \"type\": \"kyc\",\n      \"context\": {\n        \"type\": \"customer\"\n      }\n    },\n    {\n      \"type\": \"form\",\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"approved\"\n      },\n      \"context\": {\n        \"version_key\": \"uuid-da-versao-do-formulario\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"approved\"\n      },\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"runner_files\",\n            \"key\": \"1\",\n            \"filename\": \"cedula-de-credito.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Crédito {{person_name}}\",\n          \"deadline_at\": 7\n        },\n        \"signers\": [\n          {\n            \"name\": \"{{person_name}}\",\n            \"documentation\": \"{{person_documentation}}\",\n            \"birthday\": \"{{person_birthday}}\",\n            \"phone_number\": \"{{phone_number}}\",\n            \"has_documentation\": true,\n            \"auths\": [\n              \"whatsapp\"\n            ],\n            \"roles\": [\n              \"sign\"\n            ],\n            \"group\": 1\n          },\n          {\n            \"name\": \"Avalista Exemplo\",\n            \"documentation\": \"34623794024\",\n            \"birthday\": \"1990-05-20\",\n            \"email\": \"avalista.exemplo@exemplo.com\",\n            \"has_documentation\": true,\n            \"auths\": [\n              \"email\"\n            ],\n            \"roles\": [\n              \"sign\"\n            ],\n            \"group\": 2\n          }\n        ]\n      }\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ access_token }}"
+        }
+      ],
+      "authentication": {
+        "type": "apikey",
+        "disabled": false,
+        "key": "Authorization",
+        "value": "{{ access_token }}",
+        "addTo": "header"
+      },
+      "metaSortKey": 1000000000021,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_type": "request",
+      "_id": "req_esteira_pronta_identidade",
+      "parentId": "fld_3a6a06bd110a43dcb95296c0942734a6",
+      "name": "★ Esteira pronta — Identidade (formulário + verify + KYC + assinatura)",
+      "description": "Esteira de cadastro com identidade verificada: `form`, `verify`, `kyc` e `signature`. O `contact_fields_map` leva nome e CPF do formulário ao `verify` (chave interna do campo) e a assinatura só roda se o `decision` do step 3 (KYC) for `approved`. O documento segue em `files` na execução.",
+      "url": "https://{{host}}/api/v1/flows",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Cadastro com identidade e decisão\",\n  \"steps\": [\n    {\n      \"type\": \"form\",\n      \"context\": {\n        \"version_key\": \"uuid-da-versao-do-formulario\"\n      }\n    },\n    {\n      \"type\": \"verify\",\n      \"context\": {\n        \"authentication\": \"biometric_behavior\",\n        \"result_policy\": \"passthrough\",\n        \"contact_fields_map\": {\n          \"person_name\": \"chave-do-campo-nome\",\n          \"person_documentation\": \"chave-do-campo-cpf\"\n        }\n      }\n    },\n    {\n      \"type\": \"kyc\",\n      \"context\": {\n        \"type\": \"customer\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"condition\": {\n        \"step_id\": 3,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"approved\"\n      },\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"runner_files\",\n            \"key\": \"1\",\n            \"filename\": \"termo-de-adesao.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Termo {{person_name}}\",\n          \"deadline_at\": 7\n        }\n      }\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ access_token }}"
+        }
+      ],
+      "authentication": {
+        "type": "apikey",
+        "disabled": false,
+        "key": "Authorization",
+        "value": "{{ access_token }}",
+        "addTo": "header"
+      },
+      "metaSortKey": 1000000000022,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
     }
   ]
 }

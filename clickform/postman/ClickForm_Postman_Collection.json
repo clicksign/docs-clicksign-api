@@ -2231,6 +2231,195 @@
 								}
 							},
 							"response": []
+						},
+						{
+							"name": "★ Esteira pronta — Formulário de admissão",
+							"description": "Versão do formulário da esteira de admissão. Cada campo tem um `external_key`, que identifica a resposta no webhook e alimenta o `template_mappings` do step de assinatura.",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{access_token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://{{host}}/api/v1/forms/{{form_key}}/versions",
+									"protocol": "https",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"forms",
+										"{{form_key}}",
+										"versions"
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"settings\": {\n    \"title\": \"Admissão\",\n    \"subtitle\": \"Preencha seus dados para concluir a admissão.\",\n    \"finish_title\": \"Recebemos suas informações\",\n    \"finish_subtitle\": \"Você receberá os próximos passos em instantes.\",\n    \"finish_info\": \"Pode fechar esta página.\",\n    \"steps\": {\n      \"0\": \"Dados pessoais\",\n      \"1\": \"Documentos\"\n    }\n  },\n  \"fields\": [\n    {\n      \"label\": \"Nome completo\",\n      \"type\": \"text\",\n      \"external_key\": \"nome_colaborador\",\n      \"placeholder\": \"Maria da Silva\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 1\n    },\n    {\n      \"label\": \"CPF\",\n      \"type\": \"cpf\",\n      \"external_key\": \"cpf_colaborador\",\n      \"placeholder\": \"000.000.000-00\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 2\n    },\n    {\n      \"label\": \"Data de nascimento\",\n      \"type\": \"date\",\n      \"external_key\": \"data_nascimento\",\n      \"placeholder\": \"DD/MM/AAAA\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 3\n    },\n    {\n      \"label\": \"E-mail pessoal\",\n      \"type\": \"email\",\n      \"external_key\": \"email_colaborador\",\n      \"placeholder\": \"nome@email.com\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 4\n    },\n    {\n      \"label\": \"Cargo\",\n      \"type\": \"text\",\n      \"external_key\": \"cargo\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 5\n    },\n    {\n      \"label\": \"Data de início\",\n      \"type\": \"date\",\n      \"external_key\": \"data_inicio\",\n      \"placeholder\": \"DD/MM/AAAA\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 6\n    },\n    {\n      \"label\": \"Dependentes\",\n      \"type\": \"repeater\",\n      \"external_key\": \"dependentes\",\n      \"required\": false,\n      \"step\": 0,\n      \"order\": 7,\n      \"options\": {\n        \"button_label\": \"Adicionar dependente\",\n        \"fields\": [\n          {\n            \"label\": \"Nome do dependente\",\n            \"type\": \"text\",\n            \"key\": \"nome_dependente\",\n            \"required\": true,\n            \"order\": 1\n          },\n          {\n            \"label\": \"Parentesco\",\n            \"type\": \"text\",\n            \"key\": \"parentesco\",\n            \"required\": true,\n            \"order\": 2\n          }\n        ]\n      }\n    },\n    {\n      \"label\": \"Documento de identidade (foto)\",\n      \"type\": \"image\",\n      \"external_key\": \"foto_documento\",\n      \"placeholder\": \"PNG ou JPG\",\n      \"required\": true,\n      \"step\": 1,\n      \"order\": 1\n    },\n    {\n      \"label\": \"Comprovante de residência\",\n      \"type\": \"file\",\n      \"external_key\": \"comprovante_residencia\",\n      \"placeholder\": \"PDF\",\n      \"required\": true,\n      \"step\": 1,\n      \"order\": 2\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{access_token}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "★ Esteira pronta — Formulário de proposta de crédito",
+							"description": "Versão do formulário da proposta de crédito: dados da operação e comprovantes. Usada no step `form` da esteira de crédito.",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{access_token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://{{host}}/api/v1/forms/{{form_key}}/versions",
+									"protocol": "https",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"forms",
+										"{{form_key}}",
+										"versions"
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"settings\": {\n    \"title\": \"Proposta de crédito\",\n    \"subtitle\": \"Informe os dados da operação e anexe os documentos.\",\n    \"finish_title\": \"Recebemos suas informações\",\n    \"finish_subtitle\": \"Você receberá os próximos passos em instantes.\",\n    \"finish_info\": \"Pode fechar esta página.\",\n    \"steps\": {\n      \"0\": \"Operação\",\n      \"1\": \"Documentos\"\n    }\n  },\n  \"fields\": [\n    {\n      \"label\": \"Valor solicitado\",\n      \"type\": \"currency\",\n      \"external_key\": \"valor_solicitado\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 1\n    },\n    {\n      \"label\": \"Prazo\",\n      \"type\": \"select\",\n      \"external_key\": \"prazo_meses\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 2,\n      \"options\": {\n        \"values\": [\n          {\n            \"label\": \"12 meses\",\n            \"value\": \"12\"\n          },\n          {\n            \"label\": \"24 meses\",\n            \"value\": \"24\"\n          },\n          {\n            \"label\": \"36 meses\",\n            \"value\": \"36\"\n          }\n        ]\n      }\n    },\n    {\n      \"label\": \"E-mail para contato\",\n      \"type\": \"email\",\n      \"external_key\": \"email_contato\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 3\n    },\n    {\n      \"label\": \"Comprovante de renda\",\n      \"type\": \"file\",\n      \"external_key\": \"comprovante_renda\",\n      \"placeholder\": \"PDF\",\n      \"required\": true,\n      \"step\": 1,\n      \"order\": 1\n    },\n    {\n      \"label\": \"Comprovante de residência\",\n      \"type\": \"file\",\n      \"external_key\": \"comprovante_residencia\",\n      \"placeholder\": \"PDF\",\n      \"required\": false,\n      \"step\": 1,\n      \"order\": 2\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{access_token}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "★ Esteira pronta — Formulário de cadastro com identidade",
+							"description": "Versão do formulário de cadastro, com os dados que alimentam o step `verify` por `contact_fields_map`.",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{access_token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://{{host}}/api/v1/forms/{{form_key}}/versions",
+									"protocol": "https",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"forms",
+										"{{form_key}}",
+										"versions"
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"settings\": {\n    \"title\": \"Cadastro\",\n    \"subtitle\": \"Informe seus dados para iniciar.\",\n    \"finish_title\": \"Recebemos suas informações\",\n    \"finish_subtitle\": \"Você receberá os próximos passos em instantes.\",\n    \"finish_info\": \"Pode fechar esta página.\",\n    \"steps\": {\n      \"0\": \"Seus dados\"\n    }\n  },\n  \"fields\": [\n    {\n      \"label\": \"Nome completo\",\n      \"type\": \"text\",\n      \"external_key\": \"nome_completo\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 1\n    },\n    {\n      \"label\": \"CPF\",\n      \"type\": \"cpf\",\n      \"external_key\": \"cpf\",\n      \"placeholder\": \"000.000.000-00\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 2\n    },\n    {\n      \"label\": \"E-mail\",\n      \"type\": \"email\",\n      \"external_key\": \"email\",\n      \"required\": true,\n      \"step\": 0,\n      \"order\": 3\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{access_token}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
 						}
 					]
 				}

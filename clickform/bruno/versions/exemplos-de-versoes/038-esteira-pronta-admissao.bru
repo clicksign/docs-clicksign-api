@@ -1,0 +1,131 @@
+meta {
+  name: ★ Esteira pronta — Formulário de admissão
+  type: http
+  seq: 38
+}
+
+post {
+  url: https://{{host}}/api/v1/forms/{{form_key}}/versions
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "settings": {
+    "title": "Admissão",
+    "subtitle": "Preencha seus dados para concluir a admissão.",
+    "finish_title": "Recebemos suas informações",
+    "finish_subtitle": "Você receberá os próximos passos em instantes.",
+    "finish_info": "Pode fechar esta página.",
+    "steps": {
+      "0": "Dados pessoais",
+      "1": "Documentos"
+    }
+  },
+  "fields": [
+    {
+      "label": "Nome completo",
+      "type": "text",
+      "external_key": "nome_colaborador",
+      "placeholder": "Maria da Silva",
+      "required": true,
+      "step": 0,
+      "order": 1
+    },
+    {
+      "label": "CPF",
+      "type": "cpf",
+      "external_key": "cpf_colaborador",
+      "placeholder": "000.000.000-00",
+      "required": true,
+      "step": 0,
+      "order": 2
+    },
+    {
+      "label": "Data de nascimento",
+      "type": "date",
+      "external_key": "data_nascimento",
+      "placeholder": "DD/MM/AAAA",
+      "required": true,
+      "step": 0,
+      "order": 3
+    },
+    {
+      "label": "E-mail pessoal",
+      "type": "email",
+      "external_key": "email_colaborador",
+      "placeholder": "nome@email.com",
+      "required": true,
+      "step": 0,
+      "order": 4
+    },
+    {
+      "label": "Cargo",
+      "type": "text",
+      "external_key": "cargo",
+      "required": true,
+      "step": 0,
+      "order": 5
+    },
+    {
+      "label": "Data de início",
+      "type": "date",
+      "external_key": "data_inicio",
+      "placeholder": "DD/MM/AAAA",
+      "required": true,
+      "step": 0,
+      "order": 6
+    },
+    {
+      "label": "Dependentes",
+      "type": "repeater",
+      "external_key": "dependentes",
+      "required": false,
+      "step": 0,
+      "order": 7,
+      "options": {
+        "button_label": "Adicionar dependente",
+        "fields": [
+          {
+            "label": "Nome do dependente",
+            "type": "text",
+            "key": "nome_dependente",
+            "required": true,
+            "order": 1
+          },
+          {
+            "label": "Parentesco",
+            "type": "text",
+            "key": "parentesco",
+            "required": true,
+            "order": 2
+          }
+        ]
+      }
+    },
+    {
+      "label": "Documento de identidade (foto)",
+      "type": "image",
+      "external_key": "foto_documento",
+      "placeholder": "PNG ou JPG",
+      "required": true,
+      "step": 1,
+      "order": 1
+    },
+    {
+      "label": "Comprovante de residência",
+      "type": "file",
+      "external_key": "comprovante_residencia",
+      "placeholder": "PDF",
+      "required": true,
+      "step": 1,
+      "order": 2
+    }
+  ]
+}
+}
+
+docs {
+  Versão do formulário da esteira de admissão. Cada campo tem um `external_key`, que identifica a resposta no webhook e alimenta o `template_mappings` do step de assinatura.
+}
