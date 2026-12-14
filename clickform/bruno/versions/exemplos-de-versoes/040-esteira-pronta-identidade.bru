@@ -1,0 +1,57 @@
+meta {
+  name: ★ Esteira pronta — Formulário de cadastro com identidade
+  type: http
+  seq: 40
+}
+
+post {
+  url: https://{{host}}/api/v1/forms/{{form_key}}/versions
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "settings": {
+    "title": "Cadastro",
+    "subtitle": "Informe seus dados para iniciar.",
+    "finish_title": "Recebemos suas informações",
+    "finish_subtitle": "Você receberá os próximos passos em instantes.",
+    "finish_info": "Pode fechar esta página.",
+    "steps": {
+      "0": "Seus dados"
+    }
+  },
+  "fields": [
+    {
+      "label": "Nome completo",
+      "type": "text",
+      "external_key": "nome_completo",
+      "required": true,
+      "step": 0,
+      "order": 1
+    },
+    {
+      "label": "CPF",
+      "type": "cpf",
+      "external_key": "cpf",
+      "placeholder": "000.000.000-00",
+      "required": true,
+      "step": 0,
+      "order": 2
+    },
+    {
+      "label": "E-mail",
+      "type": "email",
+      "external_key": "email",
+      "required": true,
+      "step": 0,
+      "order": 3
+    }
+  ]
+}
+}
+
+docs {
+  Versão do formulário de cadastro, com os dados que alimentam o step `verify` por `contact_fields_map`.
+}

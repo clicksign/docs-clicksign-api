@@ -1,0 +1,53 @@
+meta {
+  name: ★ Esteira pronta — Admissão (formulário + assinatura com modelo)
+  type: http
+  seq: 50
+}
+
+post {
+  url: https://{{host}}/api/v1/flows
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "name": "Admissão de colaborador",
+  "steps": [
+    {
+      "type": "form",
+      "context": {
+        "version_key": "uuid-da-versao-do-formulario"
+      }
+    },
+    {
+      "type": "signature",
+      "context": {
+        "documents": [
+          {
+            "kind": "template",
+            "filename": "Admissão — {{person_name}}.docx",
+            "template_key": "uuid-do-modelo-api-v3",
+            "template_mappings": {
+              "NOME": "nome_colaborador",
+              "CPF": "cpf_colaborador",
+              "CARGO": "cargo",
+              "DATA_INICIO": "data_inicio"
+            }
+          }
+        ],
+        "settings": {
+          "name": "Admissão {{person_name}}",
+          "deadline_at": 15,
+          "remind_interval": 3,
+          "locale": "pt-BR"
+        }
+      }
+    }
+  ]
+}
+}
+
+docs {
+  Esteira de admissão em dois steps: o `form` coleta dados pessoais, dependentes e documentos, e o `signature` gera o contrato a partir de um modelo, preenchido com as respostas pelo `template_mappings` (chave do campo do formulário → variável do modelo). Crie antes o formulário (versão em Exemplos de versões) e o modelo na API v3; troque `version_key` e `template_key` pelos seus.
+}

@@ -1,0 +1,91 @@
+meta {
+  name: ★ Esteira pronta — Formulário de proposta de crédito
+  type: http
+  seq: 39
+}
+
+post {
+  url: https://{{host}}/api/v1/forms/{{form_key}}/versions
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "settings": {
+    "title": "Proposta de crédito",
+    "subtitle": "Informe os dados da operação e anexe os documentos.",
+    "finish_title": "Recebemos suas informações",
+    "finish_subtitle": "Você receberá os próximos passos em instantes.",
+    "finish_info": "Pode fechar esta página.",
+    "steps": {
+      "0": "Operação",
+      "1": "Documentos"
+    }
+  },
+  "fields": [
+    {
+      "label": "Valor solicitado",
+      "type": "currency",
+      "external_key": "valor_solicitado",
+      "required": true,
+      "step": 0,
+      "order": 1
+    },
+    {
+      "label": "Prazo",
+      "type": "select",
+      "external_key": "prazo_meses",
+      "required": true,
+      "step": 0,
+      "order": 2,
+      "options": {
+        "values": [
+          {
+            "label": "12 meses",
+            "value": "12"
+          },
+          {
+            "label": "24 meses",
+            "value": "24"
+          },
+          {
+            "label": "36 meses",
+            "value": "36"
+          }
+        ]
+      }
+    },
+    {
+      "label": "E-mail para contato",
+      "type": "email",
+      "external_key": "email_contato",
+      "required": true,
+      "step": 0,
+      "order": 3
+    },
+    {
+      "label": "Comprovante de renda",
+      "type": "file",
+      "external_key": "comprovante_renda",
+      "placeholder": "PDF",
+      "required": true,
+      "step": 1,
+      "order": 1
+    },
+    {
+      "label": "Comprovante de residência",
+      "type": "file",
+      "external_key": "comprovante_residencia",
+      "placeholder": "PDF",
+      "required": false,
+      "step": 1,
+      "order": 2
+    }
+  ]
+}
+}
+
+docs {
+  Versão do formulário da proposta de crédito: dados da operação e comprovantes. Usada no step `form` da esteira de crédito.
+}

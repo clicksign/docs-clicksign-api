@@ -1,0 +1,100 @@
+meta {
+  name: ★ Esteira pronta — Crédito (verify + KYC + formulário + assinatura com avalista)
+  type: http
+  seq: 51
+}
+
+post {
+  url: https://{{host}}/api/v1/flows
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "name": "Contratação de crédito",
+  "steps": [
+    {
+      "type": "verify",
+      "context": {
+        "authentication": "biometric_behavior",
+        "result_policy": "passthrough"
+      }
+    },
+    {
+      "type": "kyc",
+      "context": {
+        "type": "customer"
+      }
+    },
+    {
+      "type": "form",
+      "condition": {
+        "step_id": 2,
+        "field": "decision",
+        "operator": "equals",
+        "value": "approved"
+      },
+      "context": {
+        "version_key": "uuid-da-versao-do-formulario"
+      }
+    },
+    {
+      "type": "signature",
+      "condition": {
+        "step_id": 2,
+        "field": "decision",
+        "operator": "equals",
+        "value": "approved"
+      },
+      "context": {
+        "documents": [
+          {
+            "kind": "runner_files",
+            "key": "1",
+            "filename": "cedula-de-credito.pdf"
+          }
+        ],
+        "settings": {
+          "name": "Crédito {{person_name}}",
+          "deadline_at": 7
+        },
+        "signers": [
+          {
+            "name": "{{person_name}}",
+            "documentation": "{{person_documentation}}",
+            "birthday": "{{person_birthday}}",
+            "phone_number": "{{phone_number}}",
+            "has_documentation": true,
+            "auths": [
+              "whatsapp"
+            ],
+            "roles": [
+              "sign"
+            ],
+            "group": 1
+          },
+          {
+            "name": "Avalista Exemplo",
+            "documentation": "34623794024",
+            "birthday": "1990-05-20",
+            "email": "avalista.exemplo@exemplo.com",
+            "has_documentation": true,
+            "auths": [
+              "email"
+            ],
+            "roles": [
+              "sign"
+            ],
+            "group": 2
+          }
+        ]
+      }
+    }
+  ]
+}
+}
+
+docs {
+  Esteira de contratação de crédito: `verify` (com `result_policy: passthrough`), `kyc`, `form` e `signature`. O formulário e a assinatura só rodam se o `decision` do step 2 (KYC) for `approved`. O contrato segue em `files` na execução (`runner_files`) e os signatários têm ordem por `group`: o contato assina primeiro e o avalista depois.
+}
