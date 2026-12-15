@@ -2005,6 +2005,45 @@
       "settingEncodeUrl": true,
       "settingRebuildPath": true,
       "settingFollowRedirects": "global"
+    },
+    {
+      "_type": "request",
+      "_id": "req_dois_documentos_assinantes_distintos",
+      "parentId": "fld_3a6a06bd110a43dcb95296c0942734a6",
+      "name": "Proposta Crédito — um formulário, dois documentos, signatários distintos",
+      "description": "Um formulário alimenta dois documentos, cada um no seu envelope. O `template_mappings` leva as respostas do formulário (`external_key` do campo) às variáveis de cada modelo. Os envelopes saem em sequência: o segundo só é criado depois que o primeiro é assinado. No primeiro `signature`, sem `signers[]`, o único signatário é o contato da execução. No segundo, `signers[]` declara outro signatário. Se o primeiro envelope vencer, a execução encerra e o segundo não é criado.",
+      "url": "https://{{host}}/api/v1/flows",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Proposta Crédito — um formulário, dois documentos, signatários distintos\",\n  \"steps\": [\n    {\n      \"type\": \"form\",\n      \"context\": {\n        \"version_key\": \"uuid-da-versao-do-formulario\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"contrato-proposta.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-do-contrato\",\n            \"template_mappings\": {\n              \"NOME_DO_CONTRATANTE\": \"nome_completo\",\n              \"CPF_DO_CONTRATANTE\": \"cpf\",\n              \"ENDERECO_DO_CONTRATANTE\": \"endereco\"\n            }\n          }\n        ]\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"filename\": \"termo-de-aval.docx\",\n            \"kind\": \"template\",\n            \"template_key\": \"uuid-do-modelo-do-termo\",\n            \"template_mappings\": {\n              \"NOME_DO_AVALIZADO\": \"nome_completo\",\n              \"CPF_DO_AVALIZADO\": \"cpf\",\n              \"ENDERECO_DO_AVALIZADO\": \"endereco\"\n            }\n          }\n        ],\n        \"signers\": [\n          {\n            \"name\": \"Avalista Exemplo\",\n            \"email\": \"avalista@example.com\",\n            \"has_documentation\": false,\n            \"roles\": [\n              \"sign\"\n            ],\n            \"auths\": [\n              \"email\"\n            ],\n            \"group\": 1,\n            \"communicate_events\": {\n              \"signature_request\": \"email\",\n              \"signature_reminder\": \"none\",\n              \"document_signed\": \"email\"\n            }\n          }\n        ]\n      }\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ access_token }}"
+        }
+      ],
+      "authentication": {
+        "type": "apikey",
+        "disabled": false,
+        "key": "Authorization",
+        "value": "{{ access_token }}",
+        "addTo": "header"
+      },
+      "metaSortKey": 1000000000023,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
     }
   ]
 }
