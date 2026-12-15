@@ -17,8 +17,7 @@ body:json {
     {
       "type": "verify",
       "context": {
-        "authentication": "biometric_behavior",
-        "result_policy": "passthrough"
+        "authentication": "biometric_behavior"
       }
     },
     {
@@ -72,5 +71,5 @@ body:json {
 }
 
 docs {
-  Esteira de garantia locatícia em dois steps: `verify` (com `result_policy: passthrough`) confirma a identidade do locatário e `signature` colhe as assinaturas do contrato de garantia. O contrato segue em `files` na execução (`runner_files`) e os signatários têm ordem por `group`: o locatário, que é o contato da execução, assina primeiro e o fiador, com dados fixos, depois.
+  Esteira de garantia locatícia em dois steps: `verify` confirma a identidade do locatário e `signature` colhe as assinaturas do contrato de garantia. Sem `result_policy`, vale o padrão `strict`: se a verificação for reprovada, a execução é encerrada e o contrato não vai para assinatura. Use `passthrough` só quando houver um módulo seguinte que decida, como o `kyc`. O contrato segue em `files` na execução (`runner_files`) e os signatários têm ordem por `group`: o locatário, que é o contato da execução, assina primeiro e o fiador, com dados fixos, depois.
 }
