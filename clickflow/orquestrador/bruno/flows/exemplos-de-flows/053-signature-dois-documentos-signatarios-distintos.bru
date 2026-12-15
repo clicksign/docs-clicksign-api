@@ -1,0 +1,82 @@
+meta {
+  name: Proposta Crédito — um formulário, dois documentos, signatários distintos
+  type: http
+  seq: 53
+}
+
+post {
+  url: https://{{host}}/api/v1/flows
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "name": "Proposta Crédito — um formulário, dois documentos, signatários distintos",
+  "steps": [
+    {
+      "type": "form",
+      "context": {
+        "version_key": "uuid-da-versao-do-formulario"
+      }
+    },
+    {
+      "type": "signature",
+      "context": {
+        "documents": [
+          {
+            "filename": "contrato-proposta.docx",
+            "kind": "template",
+            "template_key": "uuid-do-modelo-do-contrato",
+            "template_mappings": {
+              "NOME_DO_CONTRATANTE": "nome_completo",
+              "CPF_DO_CONTRATANTE": "cpf",
+              "ENDERECO_DO_CONTRATANTE": "endereco"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "signature",
+      "context": {
+        "documents": [
+          {
+            "filename": "termo-de-aval.docx",
+            "kind": "template",
+            "template_key": "uuid-do-modelo-do-termo",
+            "template_mappings": {
+              "NOME_DO_AVALIZADO": "nome_completo",
+              "CPF_DO_AVALIZADO": "cpf",
+              "ENDERECO_DO_AVALIZADO": "endereco"
+            }
+          }
+        ],
+        "signers": [
+          {
+            "name": "Avalista Exemplo",
+            "email": "avalista@example.com",
+            "has_documentation": false,
+            "roles": [
+              "sign"
+            ],
+            "auths": [
+              "email"
+            ],
+            "group": 1,
+            "communicate_events": {
+              "signature_request": "email",
+              "signature_reminder": "none",
+              "document_signed": "email"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+}
+
+docs {
+  Um formulário alimenta dois documentos, cada um no seu envelope. O `template_mappings` leva as respostas do formulário (`external_key` do campo) às variáveis de cada modelo. Os envelopes saem em sequência: o segundo só é criado depois que o primeiro é assinado. No primeiro `signature`, sem `signers[]`, o único signatário é o contato da execução. No segundo, `signers[]` declara outro signatário. Se o primeiro envelope vencer, a execução encerra e o segundo não é criado.
+}
