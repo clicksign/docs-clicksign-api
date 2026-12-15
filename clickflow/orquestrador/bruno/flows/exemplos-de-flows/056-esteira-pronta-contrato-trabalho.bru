@@ -1,0 +1,98 @@
+meta {
+  name: ★ Esteira pronta — Contrato de estágio ou CLT (signatários vindos do formulário)
+  type: http
+  seq: 56
+}
+
+post {
+  url: https://{{host}}/api/v1/flows
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "name": "Contrato de estágio ou CLT",
+  "steps": [
+    {
+      "type": "form",
+      "context": {
+        "version_key": "uuid-da-versao-do-formulario"
+      }
+    },
+    {
+      "type": "signature",
+      "context": {
+        "documents": [
+          {
+            "kind": "template",
+            "filename": "Contrato {{tipo_contrato}} {{person_name}}.docx",
+            "template_key": "uuid-do-modelo-api-v3",
+            "template_mappings": {
+              "TIPO_CONTRATO": "tipo_contrato",
+              "NOME": "person_name",
+              "CPF": "person_documentation",
+              "CARGO": "cargo",
+              "REMUNERACAO": "remuneracao",
+              "DATA_INICIO": "data_inicio",
+              "GESTOR": "gestor_nome"
+            }
+          }
+        ],
+        "settings": {
+          "name": "Contrato {{tipo_contrato}} {{person_name}}",
+          "deadline_at": 10
+        },
+        "signers": [
+          {
+            "name": "{{person_name}}",
+            "documentation": "{{person_documentation}}",
+            "birthday": "{{person_birthday}}",
+            "phone_number": "{{phone_number}}",
+            "has_documentation": true,
+            "auths": [
+              "whatsapp"
+            ],
+            "roles": [
+              "sign"
+            ],
+            "group": 1
+          },
+          {
+            "name": "{{gestor_nome}}",
+            "documentation": "{{gestor_cpf}}",
+            "birthday": "{{gestor_nascimento}}",
+            "email": "{{gestor_email}}",
+            "has_documentation": true,
+            "auths": [
+              "email"
+            ],
+            "roles": [
+              "sign"
+            ],
+            "group": 2
+          },
+          {
+            "name": "{{testemunha_nome}}",
+            "documentation": "{{testemunha_cpf}}",
+            "birthday": "{{testemunha_nascimento}}",
+            "email": "{{testemunha_email}}",
+            "has_documentation": true,
+            "auths": [
+              "email"
+            ],
+            "roles": [
+              "witness"
+            ],
+            "group": 3
+          }
+        ]
+      }
+    }
+  ]
+}
+}
+
+docs {
+  Esteira de contrato de trabalho em dois steps: o `form` coleta os dados da contratação e de quem mais assina, e o `signature` gera o contrato a partir de um modelo. O colaborador, que é o contato da execução, assina primeiro; o gestor e a testemunha são signatários cujos dados vêm do formulário, referenciados pelo `external_key` do campo (`{{gestor_nome}}`, `{{testemunha_cpf}}`). Crie antes o formulário e o modelo na API v3; troque `version_key` e `template_key` pelos seus.
+}
