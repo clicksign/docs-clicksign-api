@@ -1,0 +1,45 @@
+meta {
+  name: ★ Esteira pronta — Formalização com biometria (verify + assinatura simples)
+  type: http
+  seq: 53
+}
+
+post {
+  url: https://{{host}}/api/v1/flows
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "name": "Formalização com biometria",
+  "steps": [
+    {
+      "type": "verify",
+      "context": {
+        "authentication": "biometric_behavior"
+      }
+    },
+    {
+      "type": "signature",
+      "context": {
+        "documents": [
+          {
+            "kind": "runner_files",
+            "key": "1",
+            "filename": "proposta-de-contratacao.pdf"
+          }
+        ],
+        "settings": {
+          "name": "Formalização {{person_name}}",
+          "deadline_at": 7
+        }
+      }
+    }
+  ]
+}
+}
+
+docs {
+  Esteira de formalização em dois steps: o `verify` confirma a identidade do contato por biometria e o `signature` colhe a assinatura de um documento enviado na execução, em `files`. Não há `signers`: o contato da execução é o único signatário. Sem `result_policy`, vale o padrão `strict`: se a verificação for reprovada, a execução termina e o documento não vai para assinatura.
+}

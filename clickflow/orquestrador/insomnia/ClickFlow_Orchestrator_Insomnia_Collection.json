@@ -1958,7 +1958,7 @@
         "value": "{{ access_token }}",
         "addTo": "header"
       },
-      "metaSortKey": 1000000000025,
+      "metaSortKey": 1000000000027,
       "isPrivate": false,
       "settingStoreCookies": true,
       "settingSendCookies": true,
@@ -1997,7 +1997,7 @@
         "value": "{{ access_token }}",
         "addTo": "header"
       },
-      "metaSortKey": 1000000000024,
+      "metaSortKey": 1000000000026,
       "isPrivate": false,
       "settingStoreCookies": true,
       "settingSendCookies": true,
@@ -2036,7 +2036,7 @@
         "value": "{{ access_token }}",
         "addTo": "header"
       },
-      "metaSortKey": 1000000000026,
+      "metaSortKey": 1000000000028,
       "isPrivate": false,
       "settingStoreCookies": true,
       "settingSendCookies": true,
@@ -2075,7 +2075,7 @@
         "value": "{{ access_token }}",
         "addTo": "header"
       },
-      "metaSortKey": 1000000000023,
+      "metaSortKey": 1000000000025,
       "isPrivate": false,
       "settingStoreCookies": true,
       "settingSendCookies": true,
@@ -2154,6 +2154,84 @@
         "addTo": "header"
       },
       "metaSortKey": 1000000000022,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_type": "request",
+      "_id": "req_esteira_pronta_formalizacao_biometria",
+      "parentId": "fld_3a6a06bd110a43dcb95296c0942734a6",
+      "name": "★ Esteira pronta — Formalização com biometria (verify + assinatura simples)",
+      "description": "Esteira de formalização em dois steps: o `verify` confirma a identidade do contato por biometria e o `signature` colhe a assinatura de um documento enviado na execução, em `files`. Não há `signers`: o contato da execução é o único signatário. Sem `result_policy`, vale o padrão `strict`: se a verificação for reprovada, a execução termina e o documento não vai para assinatura.",
+      "url": "https://{{host}}/api/v1/flows",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Formalização com biometria\",\n  \"steps\": [\n    {\n      \"type\": \"verify\",\n      \"context\": {\n        \"authentication\": \"biometric_behavior\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"runner_files\",\n            \"key\": \"1\",\n            \"filename\": \"proposta-de-contratacao.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Formalização {{person_name}}\",\n          \"deadline_at\": 7\n        }\n      }\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ access_token }}"
+        }
+      ],
+      "authentication": {
+        "type": "apikey",
+        "disabled": false,
+        "key": "Authorization",
+        "value": "{{ access_token }}",
+        "addTo": "header"
+      },
+      "metaSortKey": 1000000000023,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_type": "request",
+      "_id": "req_esteira_pronta_aceite_condicoes",
+      "parentId": "fld_3a6a06bd110a43dcb95296c0942734a6",
+      "name": "★ Esteira pronta — Aceite de condições (consent + verify + assinatura)",
+      "description": "Esteira de aceite em três steps: o `consent` envia as condições por WhatsApp a partir de um template de aceite já criado e aprovado no módulo de Aceite, o `verify` confirma a identidade e o `signature` colhe a assinatura do contrato enviado na execução. Recusa ou expiração do aceite encerra a execução. Troque `template_id` pelo identificador do seu template.",
+      "url": "https://{{host}}/api/v1/flows",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Aceite de condições com assinatura\",\n  \"steps\": [\n    {\n      \"type\": \"consent\",\n      \"context\": {\n        \"template_id\": \"uuid-do-template-de-aceite\",\n        \"channel_type\": \"whatsapp\",\n        \"expiration_time\": 86400\n      }\n    },\n    {\n      \"type\": \"verify\",\n      \"context\": {\n        \"authentication\": \"biometric_behavior\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"runner_files\",\n            \"key\": \"1\",\n            \"filename\": \"contrato.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Contrato {{person_name}}\",\n          \"deadline_at\": 7\n        }\n      }\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ access_token }}"
+        }
+      ],
+      "authentication": {
+        "type": "apikey",
+        "disabled": false,
+        "key": "Authorization",
+        "value": "{{ access_token }}",
+        "addTo": "header"
+      },
+      "metaSortKey": 1000000000024,
       "isPrivate": false,
       "settingStoreCookies": true,
       "settingSendCookies": true,
