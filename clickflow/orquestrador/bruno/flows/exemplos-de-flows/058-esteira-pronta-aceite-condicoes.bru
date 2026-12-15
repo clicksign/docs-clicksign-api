@@ -1,0 +1,53 @@
+meta {
+  name: ★ Esteira pronta — Aceite de condições (consent + verify + assinatura)
+  type: http
+  seq: 54
+}
+
+post {
+  url: https://{{host}}/api/v1/flows
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "name": "Aceite de condições com assinatura",
+  "steps": [
+    {
+      "type": "consent",
+      "context": {
+        "template_id": "uuid-do-template-de-aceite",
+        "channel_type": "whatsapp",
+        "expiration_time": 86400
+      }
+    },
+    {
+      "type": "verify",
+      "context": {
+        "authentication": "biometric_behavior"
+      }
+    },
+    {
+      "type": "signature",
+      "context": {
+        "documents": [
+          {
+            "kind": "runner_files",
+            "key": "1",
+            "filename": "contrato.pdf"
+          }
+        ],
+        "settings": {
+          "name": "Contrato {{person_name}}",
+          "deadline_at": 7
+        }
+      }
+    }
+  ]
+}
+}
+
+docs {
+  Esteira de aceite em três steps: o `consent` envia as condições por WhatsApp a partir de um template de aceite já criado e aprovado no módulo de Aceite, o `verify` confirma a identidade e o `signature` colhe a assinatura do contrato enviado na execução. Recusa ou expiração do aceite encerra a execução. Troque `template_id` pelo identificador do seu template.
+}

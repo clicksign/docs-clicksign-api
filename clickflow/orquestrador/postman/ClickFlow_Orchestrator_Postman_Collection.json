@@ -2807,6 +2807,128 @@
 							"response": []
 						},
 						{
+							"name": "★ Esteira pronta — Formalização com biometria (verify + assinatura simples)",
+							"description": "Esteira de formalização em dois steps: o `verify` confirma a identidade do contato por biometria e o `signature` colhe a assinatura de um documento enviado na execução, em `files`. Não há `signers`: o contato da execução é o único signatário. Sem `result_policy`, vale o padrão `strict`: se a verificação for reprovada, a execução termina e o documento não vai para assinatura.",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{access_token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://{{host}}/api/v1/flows",
+									"protocol": "https",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flows"
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Formalização com biometria\",\n  \"steps\": [\n    {\n      \"type\": \"verify\",\n      \"context\": {\n        \"authentication\": \"biometric_behavior\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"runner_files\",\n            \"key\": \"1\",\n            \"filename\": \"proposta-de-contratacao.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Formalização {{person_name}}\",\n          \"deadline_at\": 7\n        }\n      }\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{access_token}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "★ Esteira pronta — Aceite de condições (consent + verify + assinatura)",
+							"description": "Esteira de aceite em três steps: o `consent` envia as condições por WhatsApp a partir de um template de aceite já criado e aprovado no módulo de Aceite, o `verify` confirma a identidade e o `signature` colhe a assinatura do contrato enviado na execução. Recusa ou expiração do aceite encerra a execução. Troque `template_id` pelo identificador do seu template.",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{access_token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://{{host}}/api/v1/flows",
+									"protocol": "https",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flows"
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Aceite de condições com assinatura\",\n  \"steps\": [\n    {\n      \"type\": \"consent\",\n      \"context\": {\n        \"template_id\": \"uuid-do-template-de-aceite\",\n        \"channel_type\": \"whatsapp\",\n        \"expiration_time\": 86400\n      }\n    },\n    {\n      \"type\": \"verify\",\n      \"context\": {\n        \"authentication\": \"biometric_behavior\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"runner_files\",\n            \"key\": \"1\",\n            \"filename\": \"contrato.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Contrato {{person_name}}\",\n          \"deadline_at\": 7\n        }\n      }\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{access_token}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
 							"name": "★ Esteira pronta — Garantia locatícia (verify + assinatura com fiador)",
 							"description": "Esteira de garantia locatícia em dois steps: `verify` confirma a identidade do locatário e `signature` colhe as assinaturas do contrato de garantia. Sem `result_policy`, vale o padrão `strict`: se a verificação for reprovada, a execução é encerrada e o contrato não vai para assinatura. Use `passthrough` só quando houver um módulo seguinte que decida, como o `kyc`. O contrato segue em `files` na execução (`runner_files`) e os signatários têm ordem por `group`: o locatário, que é o contato da execução, assina primeiro e o fiador, com dados fixos, depois.",
 							"request": {
