@@ -1,7 +1,7 @@
 meta {
   name: ★ Esteira pronta — Identidade (formulário + verify + KYC + assinatura)
   type: http
-  seq: 52
+  seq: 54
 }
 
 post {
@@ -26,8 +26,8 @@ body:json {
         "authentication": "biometric_behavior",
         "result_policy": "passthrough",
         "contact_fields_map": {
-          "person_name": "chave-do-campo-nome",
-          "person_documentation": "chave-do-campo-cpf"
+          "person_name": "nome_completo",
+          "person_documentation": "cpf"
         }
       }
     },
@@ -64,5 +64,5 @@ body:json {
 }
 
 docs {
-  Esteira de cadastro com identidade verificada: `form`, `verify`, `kyc` e `signature`. O `contact_fields_map` leva nome e CPF do formulário ao `verify` (chave interna do campo) e a assinatura só roda se o `decision` do step 3 (KYC) for `approved`. O documento segue em `files` na execução.
+  Esteira de cadastro com identidade verificada: `form`, `verify`, `kyc` e `signature`. O `contact_fields_map` leva nome e CPF do formulário ao `verify` (`external_key` do campo) e a assinatura só roda se o `decision` do step 3 (KYC) for `approved`. O documento segue em `files` na execução.
 }

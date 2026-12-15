@@ -1,0 +1,53 @@
+meta {
+  name: ★ Esteira pronta — Adesão a benefícios (form + assinatura de termo)
+  type: http
+  seq: 51
+}
+
+post {
+  url: https://{{host}}/api/v1/flows
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "name": "Adesão a benefícios",
+  "steps": [
+    {
+      "type": "form",
+      "context": {
+        "version_key": "uuid-da-versao-do-formulario"
+      }
+    },
+    {
+      "type": "signature",
+      "context": {
+        "documents": [
+          {
+            "kind": "template",
+            "filename": "Adesão a benefícios {{person_name}}.docx",
+            "template_key": "uuid-do-modelo-api-v3",
+            "template_mappings": {
+              "NOME": "nome_colaborador",
+              "CPF": "cpf_colaborador",
+              "PLANO": "plano",
+              "DEPENDENTES": "dependentes"
+            }
+          }
+        ],
+        "settings": {
+          "name": "Adesão a benefícios {{person_name}}",
+          "deadline_at": 10,
+          "remind_interval": 3,
+          "locale": "pt-BR"
+        }
+      }
+    }
+  ]
+}
+}
+
+docs {
+  Esteira de adesão a benefícios em dois steps: o `form` coleta o plano e os dependentes e o `signature` gera o termo a partir de um modelo, preenchido com as respostas pelo `template_mappings`. Os dependentes são um campo de texto, porque o modelo só exibe valor simples (um campo repetidor devolve uma lista). Crie antes o formulário no ClickForm e o modelo na API v3; troque `version_key` e `template_key` pelos seus.
+}

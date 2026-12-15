@@ -2654,7 +2654,252 @@
 								},
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"Admissão de colaborador\",\n  \"steps\": [\n    {\n      \"type\": \"form\",\n      \"context\": {\n        \"version_key\": \"uuid-da-versao-do-formulario\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"template\",\n            \"filename\": \"Admissão — {{person_name}}.docx\",\n            \"template_key\": \"uuid-do-modelo-api-v3\",\n            \"template_mappings\": {\n              \"NOME\": \"nome_colaborador\",\n              \"CPF\": \"cpf_colaborador\",\n              \"CARGO\": \"cargo\",\n              \"DATA_INICIO\": \"data_inicio\"\n            }\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Admissão {{person_name}}\",\n          \"deadline_at\": 15,\n          \"remind_interval\": 3,\n          \"locale\": \"pt-BR\"\n        }\n      }\n    }\n  ]\n}",
+									"raw": "{\n  \"name\": \"Admissão de colaborador\",\n  \"steps\": [\n    {\n      \"type\": \"form\",\n      \"context\": {\n        \"version_key\": \"uuid-da-versao-do-formulario\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"template\",\n            \"filename\": \"Admissão {{person_name}}.docx\",\n            \"template_key\": \"uuid-do-modelo-api-v3\",\n            \"template_mappings\": {\n              \"NOME\": \"nome_colaborador\",\n              \"CPF\": \"cpf_colaborador\",\n              \"CARGO\": \"cargo\",\n              \"DATA_INICIO\": \"data_inicio\"\n            }\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Admissão {{person_name}}\",\n          \"deadline_at\": 15,\n          \"remind_interval\": 3,\n          \"locale\": \"pt-BR\"\n        }\n      }\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{access_token}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "★ Esteira pronta — Adesão a benefícios (form + assinatura de termo)",
+							"description": "Esteira de adesão a benefícios em dois steps: o `form` coleta o plano e os dependentes e o `signature` gera o termo a partir de um modelo, preenchido com as respostas pelo `template_mappings`. Os dependentes são um campo de texto, porque o modelo só exibe valor simples (um campo repetidor devolve uma lista). Crie antes o formulário no ClickForm e o modelo na API v3; troque `version_key` e `template_key` pelos seus.",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{access_token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://{{host}}/api/v1/flows",
+									"protocol": "https",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flows"
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Adesão a benefícios\",\n  \"steps\": [\n    {\n      \"type\": \"form\",\n      \"context\": {\n        \"version_key\": \"uuid-da-versao-do-formulario\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"template\",\n            \"filename\": \"Adesão a benefícios {{person_name}}.docx\",\n            \"template_key\": \"uuid-do-modelo-api-v3\",\n            \"template_mappings\": {\n              \"NOME\": \"nome_colaborador\",\n              \"CPF\": \"cpf_colaborador\",\n              \"PLANO\": \"plano\",\n              \"DEPENDENTES\": \"dependentes\"\n            }\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Adesão a benefícios {{person_name}}\",\n          \"deadline_at\": 10,\n          \"remind_interval\": 3,\n          \"locale\": \"pt-BR\"\n        }\n      }\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{access_token}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "★ Esteira pronta — Contrato de estágio ou CLT (signatários vindos do formulário)",
+							"description": "Esteira de contrato de trabalho em dois steps: o `form` coleta os dados da contratação e de quem mais assina, e o `signature` gera o contrato a partir de um modelo. O colaborador, que é o contato da execução, assina primeiro; o gestor e a testemunha são signatários cujos dados vêm do formulário, referenciados pelo `external_key` do campo (`{{gestor_nome}}`, `{{testemunha_cpf}}`). Crie antes o formulário no ClickForm e o modelo na API v3; troque `version_key` e `template_key` pelos seus.",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{access_token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://{{host}}/api/v1/flows",
+									"protocol": "https",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flows"
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Contrato de estágio ou CLT\",\n  \"steps\": [\n    {\n      \"type\": \"form\",\n      \"context\": {\n        \"version_key\": \"uuid-da-versao-do-formulario\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"template\",\n            \"filename\": \"Contrato {{tipo_contrato}} {{person_name}}.docx\",\n            \"template_key\": \"uuid-do-modelo-api-v3\",\n            \"template_mappings\": {\n              \"TIPO_CONTRATO\": \"tipo_contrato\",\n              \"NOME\": \"person_name\",\n              \"CPF\": \"person_documentation\",\n              \"CARGO\": \"cargo\",\n              \"REMUNERACAO\": \"remuneracao\",\n              \"DATA_INICIO\": \"data_inicio\",\n              \"GESTOR\": \"gestor_nome\"\n            }\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Contrato {{tipo_contrato}} {{person_name}}\",\n          \"deadline_at\": 10\n        },\n        \"signers\": [\n          {\n            \"name\": \"{{person_name}}\",\n            \"documentation\": \"{{person_documentation}}\",\n            \"birthday\": \"{{person_birthday}}\",\n            \"phone_number\": \"{{phone_number}}\",\n            \"has_documentation\": true,\n            \"auths\": [\n              \"whatsapp\"\n            ],\n            \"roles\": [\n              \"sign\"\n            ],\n            \"group\": 1\n          },\n          {\n            \"name\": \"{{gestor_nome}}\",\n            \"documentation\": \"{{gestor_cpf}}\",\n            \"birthday\": \"{{gestor_nascimento}}\",\n            \"email\": \"{{gestor_email}}\",\n            \"has_documentation\": true,\n            \"auths\": [\n              \"email\"\n            ],\n            \"roles\": [\n              \"sign\"\n            ],\n            \"group\": 2\n          },\n          {\n            \"name\": \"{{testemunha_nome}}\",\n            \"documentation\": \"{{testemunha_cpf}}\",\n            \"birthday\": \"{{testemunha_nascimento}}\",\n            \"email\": \"{{testemunha_email}}\",\n            \"has_documentation\": true,\n            \"auths\": [\n              \"email\"\n            ],\n            \"roles\": [\n              \"witness\"\n            ],\n            \"group\": 3\n          }\n        ]\n      }\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{access_token}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "★ Esteira pronta — Garantia locatícia (verify + assinatura com fiador)",
+							"description": "Esteira de garantia locatícia em dois steps: `verify` confirma a identidade do locatário e `signature` colhe as assinaturas do contrato de garantia. Sem `result_policy`, vale o padrão `strict`: se a verificação for reprovada, a execução é encerrada e o contrato não vai para assinatura. Use `passthrough` só quando houver um módulo seguinte que decida, como o `kyc`. O contrato segue em `files` na execução (`runner_files`) e os signatários têm ordem por `group`: o locatário, que é o contato da execução, assina primeiro e o fiador, com dados fixos, depois.",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{access_token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://{{host}}/api/v1/flows",
+									"protocol": "https",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flows"
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Garantia locatícia\",\n  \"steps\": [\n    {\n      \"type\": \"verify\",\n      \"context\": {\n        \"authentication\": \"biometric_behavior\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"runner_files\",\n            \"key\": \"1\",\n            \"filename\": \"contrato-de-garantia-locaticia.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Garantia locatícia {{person_name}}\",\n          \"deadline_at\": 7\n        },\n        \"signers\": [\n          {\n            \"name\": \"{{person_name}}\",\n            \"documentation\": \"{{person_documentation}}\",\n            \"birthday\": \"{{person_birthday}}\",\n            \"phone_number\": \"{{phone_number}}\",\n            \"has_documentation\": true,\n            \"auths\": [\n              \"whatsapp\"\n            ],\n            \"roles\": [\n              \"sign\"\n            ],\n            \"group\": 1\n          },\n          {\n            \"name\": \"Fiador Exemplo\",\n            \"documentation\": \"34623794024\",\n            \"birthday\": \"1985-03-12\",\n            \"email\": \"fiador.exemplo@exemplo.com\",\n            \"has_documentation\": true,\n            \"auths\": [\n              \"email\"\n            ],\n            \"roles\": [\n              \"sign\"\n            ],\n            \"group\": 2\n          }\n        ]\n      }\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{access_token}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "★ Esteira pronta — Identidade (formulário + verify + KYC + assinatura)",
+							"description": "Esteira de cadastro com identidade verificada: `form`, `verify`, `kyc` e `signature`. O `contact_fields_map` leva nome e CPF do formulário ao `verify` (`external_key` do campo) e a assinatura só roda se o `decision` do step 3 (KYC) for `approved`. O documento segue em `files` na execução.",
+							"request": {
+								"description": "Documentoscopia e facematch só executam se o KYC retornar review. Quando o KYC aprova, os dois steps são pulados e a execução segue para a assinatura. A condição é avaliada pelo Runner.",
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{access_token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://{{host}}/api/v1/flows",
+									"protocol": "https",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flows"
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Cadastro com identidade e decisão\",\n  \"steps\": [\n    {\n      \"type\": \"form\",\n      \"context\": {\n        \"version_key\": \"uuid-da-versao-do-formulario\"\n      }\n    },\n    {\n      \"type\": \"verify\",\n      \"context\": {\n        \"authentication\": \"biometric_behavior\",\n        \"result_policy\": \"passthrough\",\n        \"contact_fields_map\": {\n          \"person_name\": \"nome_completo\",\n          \"person_documentation\": \"cpf\"\n        }\n      }\n    },\n    {\n      \"type\": \"kyc\",\n      \"context\": {\n        \"type\": \"customer\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"condition\": {\n        \"step_id\": 3,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"approved\"\n      },\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"runner_files\",\n            \"key\": \"1\",\n            \"filename\": \"termo-de-adesao.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Termo {{person_name}}\",\n          \"deadline_at\": 7\n        }\n      }\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -2717,68 +2962,6 @@
 								"body": {
 									"mode": "raw",
 									"raw": "{\n  \"name\": \"Contratação de crédito\",\n  \"steps\": [\n    {\n      \"type\": \"verify\",\n      \"context\": {\n        \"authentication\": \"biometric_behavior\",\n        \"result_policy\": \"passthrough\"\n      }\n    },\n    {\n      \"type\": \"kyc\",\n      \"context\": {\n        \"type\": \"customer\"\n      }\n    },\n    {\n      \"type\": \"form\",\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"approved\"\n      },\n      \"context\": {\n        \"version_key\": \"uuid-da-versao-do-formulario\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"approved\"\n      },\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"runner_files\",\n            \"key\": \"1\",\n            \"filename\": \"cedula-de-credito.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Crédito {{person_name}}\",\n          \"deadline_at\": 7\n        },\n        \"signers\": [\n          {\n            \"name\": \"{{person_name}}\",\n            \"documentation\": \"{{person_documentation}}\",\n            \"birthday\": \"{{person_birthday}}\",\n            \"phone_number\": \"{{phone_number}}\",\n            \"has_documentation\": true,\n            \"auths\": [\n              \"whatsapp\"\n            ],\n            \"roles\": [\n              \"sign\"\n            ],\n            \"group\": 1\n          },\n          {\n            \"name\": \"Avalista Exemplo\",\n            \"documentation\": \"34623794024\",\n            \"birthday\": \"1990-05-20\",\n            \"email\": \"avalista.exemplo@exemplo.com\",\n            \"has_documentation\": true,\n            \"auths\": [\n              \"email\"\n            ],\n            \"roles\": [\n              \"sign\"\n            ],\n            \"group\": 2\n          }\n        ]\n      }\n    }\n  ]\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"auth": {
-									"type": "apikey",
-									"apikey": [
-										{
-											"key": "key",
-											"value": "Authorization",
-											"type": "string"
-										},
-										{
-											"key": "value",
-											"value": "{{access_token}}",
-											"type": "string"
-										},
-										{
-											"key": "in",
-											"value": "header",
-											"type": "string"
-										}
-									]
-								}
-							},
-							"response": []
-						},
-						{
-							"name": "★ Esteira pronta — Identidade (formulário + verify + KYC + assinatura)",
-							"description": "Esteira de cadastro com identidade verificada: `form`, `verify`, `kyc` e `signature`. O `contact_fields_map` leva nome e CPF do formulário ao `verify` (chave interna do campo) e a assinatura só roda se o `decision` do step 3 (KYC) for `approved`. O documento segue em `files` na execução.",
-							"request": {
-								"description": "Documentoscopia e facematch só executam se o KYC retornar review. Quando o KYC aprova, os dois steps são pulados e a execução segue para a assinatura. A condição é avaliada pelo Runner.",
-								"method": "POST",
-								"header": [
-									{
-										"key": "Authorization",
-										"value": "{{access_token}}",
-										"type": "text"
-									},
-									{
-										"key": "Content-Type",
-										"value": "application/json",
-										"type": "text"
-									}
-								],
-								"url": {
-									"raw": "https://{{host}}/api/v1/flows",
-									"protocol": "https",
-									"host": [
-										"{{host}}"
-									],
-									"path": [
-										"api",
-										"v1",
-										"flows"
-									]
-								},
-								"body": {
-									"mode": "raw",
-									"raw": "{\n  \"name\": \"Cadastro com identidade e decisão\",\n  \"steps\": [\n    {\n      \"type\": \"form\",\n      \"context\": {\n        \"version_key\": \"uuid-da-versao-do-formulario\"\n      }\n    },\n    {\n      \"type\": \"verify\",\n      \"context\": {\n        \"authentication\": \"biometric_behavior\",\n        \"result_policy\": \"passthrough\",\n        \"contact_fields_map\": {\n          \"person_name\": \"chave-do-campo-nome\",\n          \"person_documentation\": \"chave-do-campo-cpf\"\n        }\n      }\n    },\n    {\n      \"type\": \"kyc\",\n      \"context\": {\n        \"type\": \"customer\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"condition\": {\n        \"step_id\": 3,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"approved\"\n      },\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"runner_files\",\n            \"key\": \"1\",\n            \"filename\": \"termo-de-adesao.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Termo {{person_name}}\",\n          \"deadline_at\": 7\n        }\n      }\n    }\n  ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"

@@ -1,0 +1,75 @@
+meta {
+  name: ★ Esteira pronta — Garantia locatícia (verify + assinatura com fiador)
+  type: http
+  seq: 53
+}
+
+post {
+  url: https://{{host}}/api/v1/flows
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "name": "Garantia locatícia",
+  "steps": [
+    {
+      "type": "verify",
+      "context": {
+        "authentication": "biometric_behavior"
+      }
+    },
+    {
+      "type": "signature",
+      "context": {
+        "documents": [
+          {
+            "kind": "runner_files",
+            "key": "1",
+            "filename": "contrato-de-garantia-locaticia.pdf"
+          }
+        ],
+        "settings": {
+          "name": "Garantia locatícia {{person_name}}",
+          "deadline_at": 7
+        },
+        "signers": [
+          {
+            "name": "{{person_name}}",
+            "documentation": "{{person_documentation}}",
+            "birthday": "{{person_birthday}}",
+            "phone_number": "{{phone_number}}",
+            "has_documentation": true,
+            "auths": [
+              "whatsapp"
+            ],
+            "roles": [
+              "sign"
+            ],
+            "group": 1
+          },
+          {
+            "name": "Fiador Exemplo",
+            "documentation": "34623794024",
+            "birthday": "1985-03-12",
+            "email": "fiador.exemplo@exemplo.com",
+            "has_documentation": true,
+            "auths": [
+              "email"
+            ],
+            "roles": [
+              "sign"
+            ],
+            "group": 2
+          }
+        ]
+      }
+    }
+  ]
+}
+}
+
+docs {
+  Esteira de garantia locatícia em dois steps: `verify` confirma a identidade do locatário e `signature` colhe as assinaturas do contrato de garantia. Sem `result_policy`, vale o padrão `strict`: se a verificação for reprovada, a execução é encerrada e o contrato não vai para assinatura. Use `passthrough` só quando houver um módulo seguinte que decida, como o `kyc`. O contrato segue em `files` na execução (`runner_files`) e os signatários têm ordem por `group`: o locatário, que é o contato da execução, assina primeiro e o fiador, com dados fixos, depois.
+}
