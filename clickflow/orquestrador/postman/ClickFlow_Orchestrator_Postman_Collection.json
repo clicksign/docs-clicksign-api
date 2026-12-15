@@ -2686,7 +2686,7 @@
 						},
 						{
 							"name": "★ Esteira pronta — Adesão a benefícios (form + assinatura de termo)",
-							"description": "Esteira de adesão a benefícios em dois steps: o `form` coleta o plano e os dependentes e o `signature` gera o termo a partir de um modelo, preenchido com as respostas pelo `template_mappings`. Os dependentes são um campo de texto, porque o modelo só exibe valor simples (um campo repetidor devolve uma lista). Crie antes o formulário e o modelo na API v3; troque `version_key` e `template_key` pelos seus.",
+							"description": "Esteira de adesão a benefícios em dois steps: o `form` coleta o plano e os dependentes e o `signature` gera o termo a partir de um modelo, preenchido com as respostas pelo `template_mappings`. Os dependentes são um campo de texto, porque o modelo só exibe valor simples (um campo repetidor devolve uma lista). Crie antes o formulário no ClickForm e o modelo na API v3; troque `version_key` e `template_key` pelos seus.",
 							"request": {
 								"method": "POST",
 								"header": [
@@ -2747,7 +2747,7 @@
 						},
 						{
 							"name": "★ Esteira pronta — Contrato de estágio ou CLT (signatários vindos do formulário)",
-							"description": "Esteira de contrato de trabalho em dois steps: o `form` coleta os dados da contratação e de quem mais assina, e o `signature` gera o contrato a partir de um modelo. O colaborador, que é o contato da execução, assina primeiro; o gestor e a testemunha são signatários cujos dados vêm do formulário, referenciados pelo `external_key` do campo (`{{gestor_nome}}`, `{{testemunha_cpf}}`). Crie antes o formulário e o modelo na API v3; troque `version_key` e `template_key` pelos seus.",
+							"description": "Esteira de contrato de trabalho em dois steps: o `form` coleta os dados da contratação e de quem mais assina, e o `signature` gera o contrato a partir de um modelo. O colaborador, que é o contato da execução, assina primeiro; o gestor e a testemunha são signatários cujos dados vêm do formulário, referenciados pelo `external_key` do campo (`{{gestor_nome}}`, `{{testemunha_cpf}}`). Crie antes o formulário no ClickForm e o modelo na API v3; troque `version_key` e `template_key` pelos seus.",
 							"request": {
 								"method": "POST",
 								"header": [
