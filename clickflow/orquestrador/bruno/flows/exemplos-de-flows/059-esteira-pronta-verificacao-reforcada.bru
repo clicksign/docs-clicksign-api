@@ -1,0 +1,89 @@
+meta {
+  name: ★ Esteira pronta — Verificação reforçada (verify + KYC + documentscopy + facematch + assinatura)
+  type: http
+  seq: 58
+}
+
+post {
+  url: https://{{host}}/api/v1/flows
+  body: json
+  auth: inherit
+}
+
+body:json {
+{
+  "name": "Verificação reforçada",
+  "steps": [
+    {
+      "type": "verify",
+      "context": {
+        "authentication": "biometric_behavior",
+        "result_policy": "passthrough"
+      }
+    },
+    {
+      "type": "kyc",
+      "context": {
+        "type": "customer"
+      }
+    },
+    {
+      "type": "verify",
+      "condition": {
+        "step_id": 2,
+        "field": "decision",
+        "operator": "equals",
+        "value": "review"
+      },
+      "context": {
+        "authentication": "documentscopy",
+        "result_policy": "passthrough"
+      }
+    },
+    {
+      "type": "kyc",
+      "condition": {
+        "step_id": 2,
+        "field": "decision",
+        "operator": "equals",
+        "value": "review"
+      },
+      "context": {
+        "type": "customer"
+      }
+    },
+    {
+      "type": "verify",
+      "condition": {
+        "step_id": 4,
+        "field": "decision",
+        "operator": "equals",
+        "value": "approved"
+      },
+      "context": {
+        "authentication": "facematch"
+      }
+    },
+    {
+      "type": "signature",
+      "context": {
+        "documents": [
+          {
+            "kind": "runner_files",
+            "key": "1",
+            "filename": "contrato.pdf"
+          }
+        ],
+        "settings": {
+          "name": "Contrato {{person_name}}",
+          "deadline_at": 7
+        }
+      }
+    }
+  ]
+}
+}
+
+docs {
+  Esteira de verificação reforçada em seis steps. O `verify` com `biometric_behavior` confirma a identidade e o primeiro `kyc` decide. Se a decisão for `approved`, os steps 3 a 5 são pulados e a jornada segue para a assinatura. Se for `review`, rodam o `verify` com `documentscopy`, o segundo `kyc` e o `verify` com `facematch`, cada um com a `condition` que lê o KYC anterior (`step_id` é a posição do step, a partir de 1). Os dois `verify` que antecedem um `kyc` usam `result_policy: passthrough`; o facematch fica no padrão `strict`. O documento do `signature` chega na execução, em `files`.
+}

@@ -3114,6 +3114,67 @@
 							"response": []
 						},
 						{
+							"name": "★ Esteira pronta — Verificação reforçada (verify + KYC + documentscopy + facematch + assinatura)",
+							"description": "Esteira de verificação reforçada em seis steps. O `verify` com `biometric_behavior` confirma a identidade e o primeiro `kyc` decide. Se a decisão for `approved`, os steps 3 a 5 são pulados e a jornada segue para a assinatura. Se for `review`, rodam o `verify` com `documentscopy`, o segundo `kyc` e o `verify` com `facematch`, cada um com a `condition` que lê o KYC anterior (`step_id` é a posição do step, a partir de 1). Os dois `verify` que antecedem um `kyc` usam `result_policy: passthrough`; o facematch fica no padrão `strict`. O documento do `signature` chega na execução, em `files`.",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{access_token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://{{host}}/api/v1/flows",
+									"protocol": "https",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flows"
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Verificação reforçada\",\n  \"steps\": [\n    {\n      \"type\": \"verify\",\n      \"context\": {\n        \"authentication\": \"biometric_behavior\",\n        \"result_policy\": \"passthrough\"\n      }\n    },\n    {\n      \"type\": \"kyc\",\n      \"context\": {\n        \"type\": \"customer\"\n      }\n    },\n    {\n      \"type\": \"verify\",\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"review\"\n      },\n      \"context\": {\n        \"authentication\": \"documentscopy\",\n        \"result_policy\": \"passthrough\"\n      }\n    },\n    {\n      \"type\": \"kyc\",\n      \"condition\": {\n        \"step_id\": 2,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"review\"\n      },\n      \"context\": {\n        \"type\": \"customer\"\n      }\n    },\n    {\n      \"type\": \"verify\",\n      \"condition\": {\n        \"step_id\": 4,\n        \"field\": \"decision\",\n        \"operator\": \"equals\",\n        \"value\": \"approved\"\n      },\n      \"context\": {\n        \"authentication\": \"facematch\"\n      }\n    },\n    {\n      \"type\": \"signature\",\n      \"context\": {\n        \"documents\": [\n          {\n            \"kind\": \"runner_files\",\n            \"key\": \"1\",\n            \"filename\": \"contrato.pdf\"\n          }\n        ],\n        \"settings\": {\n          \"name\": \"Contrato {{person_name}}\",\n          \"deadline_at\": 7\n        }\n      }\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"auth": {
+									"type": "apikey",
+									"apikey": [
+										{
+											"key": "key",
+											"value": "Authorization",
+											"type": "string"
+										},
+										{
+											"key": "value",
+											"value": "{{access_token}}",
+											"type": "string"
+										},
+										{
+											"key": "in",
+											"value": "header",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
 							"name": "Proposta Crédito — um formulário, dois documentos, signatários distintos",
 							"description": "Um formulário alimenta dois documentos, cada um no seu envelope. O `template_mappings` leva as respostas do formulário (`external_key` do campo) às variáveis de cada modelo. Os envelopes saem em sequência: o segundo só é criado depois que o primeiro é assinado. No primeiro `signature`, sem `signers[]`, o único signatário é o contato da execução. No segundo, `signers[]` declara outro signatário. Se o primeiro envelope vencer, a execução encerra e o segundo não é criado.",
 							"request": {
