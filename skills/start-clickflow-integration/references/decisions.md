@@ -34,7 +34,7 @@ Decide silently when all three hold: the documentation defines a pattern or a re
 | Hosts | Sandbox by default; refuse production in generated code | `flow-primeiros-passos` |
 | Telephone format | With country code, like `5511999999999` | `flow-executor` |
 | `context` limits | Object, not array, up to 150 KiB; body up to 16 MiB | `flow-executor` |
-| Result tracking | `callback_url` on each dispatch, plus a `GET` of the execution as the safety net, because a lost notice is not resent | `flow-webhooks` |
+| Result tracking | `callback_url` on each dispatch, plus a `GET` of the execution and of its steps as the safety net (the steps carry the form answers, files and signature keys), because a lost notice is not resent | `flow-webhooks` |
 | Webhook endpoint | HTTPS, public, answers within 10 seconds, deduplicates by `event_id`, treats the body as sensitive, protects the endpoint with a URL only the system knows or an origin allowlist (the webhook has no signature) | `flow-webhooks` |
 | Status comparison | Case-insensitive (execution in lowercase, step in uppercase) | `flow-primeiros-passos` |
 | Signature `settings` | Send `name`, `deadline_at`, `locale`, `remind_interval`, `auto_close`, `block_after_refusal` explicitly instead of relying on defaults | `flow-orquestrador` |
