@@ -42,4 +42,4 @@ Four, each sent once: `execution.started`, `step.started`, `step.finished` (`com
 | Treat the body as sensitive | It can carry form answers and, on signature, IP and geolocation; mask it in logs |
 | Receive, store, answer; process later | Keeps the answer inside 10 seconds |
 
-A safe design: persist the event keyed by `event_id` (ignore duplicates), answer `200`, and process from a queue. Add a periodic job that reads `GET /executions/{id}` for executions still `running` after the time the business expects, so a lost event never leaves a process hanging.
+A safe design: persist the event keyed by `event_id` (ignore duplicates), answer `200`, and process from a queue. Add a periodic job that reads `GET /executions/{id}` for executions still `running` after the time the business expects, so a lost event never leaves a process hanging. The execution summary does not carry the form answers, the files or the signature keys: for a terminal execution the job also reads `GET /executions/{id}/steps` and applies, idempotently, whatever local processing is missing, and the execution stays eligible until that processing succeeded.
