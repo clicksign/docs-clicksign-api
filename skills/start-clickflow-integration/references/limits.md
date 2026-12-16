@@ -1,0 +1,22 @@
+# Limits of the documentation
+
+Say these out loud when they matter; never fill them with a guess.
+
+## Gaps
+
+- **Idempotency of `POST /execute`.** The documentation does not describe an idempotency key. Guard the dispatch on your side.
+- **Envelope webhook for flow-created envelopes.** Not stated whether the account's API 3.0 envelope webhook also fires for the envelope a `signature` step creates. Verify in the sandbox; rely on the ClickFlow webhook and the `GET` meanwhile.
+- **Webhook retry and order.** Documented as no retry and no guaranteed order; the number of attempts and delays are not applicable.
+- **Provider order and availability of each `verify` authentication.** The Orchestrator page lists the values; billing and availability per account are not documented. Ask the developer and point to Clicksign's team for anything about price or enablement.
+- **Size limit of a document sent in the dispatch.** Only the 16 MiB body limit is documented.
+- **Creating the resources a step points to** (form version, template, acceptance and consent templates) is documented on their own pages, not here; see [sources.md](sources.md).
+- **Anything not on a page listed in [sources.md](sources.md)**: say what needs checking and ask.
+
+## Out of scope
+
+- The Envelope API 3.0 integration itself (envelopes, documents, signers, requirements, notifications and its HMAC webhook).
+- The legacy API 1.9: this skill does not read, change or mention it beyond sending the developer to the migration skill.
+- The Clicksign MCP server (it has no ClickFlow tools yet).
+- Creating forms, templates and acceptance templates.
+- Promoting a sandbox integration to production.
+- Building a visual flow editor: ClickFlow is configured by API.

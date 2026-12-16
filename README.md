@@ -82,6 +82,18 @@ No Bruno, o token vai no ambiente Sandbox. Endpoints `/health` de ClickFlow e Cl
 
 ---
 
+## Skills para assistentes de código
+
+A pasta `skills/` guarda skills no padrão aberto [Agent Skills](https://agentskills.io), que funcionam em qualquer assistente de código que leia skills de uma pasta do projeto, como Cursor, Claude Code, Codex e outros.
+
+| Skill | Use quando |
+|-------|------------|
+| `skills/start-clickflow-integration` | Você quer montar uma jornada no ClickFlow (coletar dados, autenticar, avaliar risco, aceitar, assinar), com ou sem integração prévia na API 3.0 |
+
+Para instalar, copie a pasta da skill para o diretório de skills do seu assistente (`.cursor/skills/`, `.claude/skills/` ou `.agents/skills/`). O passo a passo de uso está em [Skills da Clicksign](https://developers.clicksign.com/docs/skills-clicksign). As skills de integração com a API 3.0 e de migração da API 1.9 ficam no [repositório do MCP Server](https://github.com/clicksign/clicksign-mcp-server).
+
+---
+
 ## Demo de retry
 
 A pasta `demo-retry/` é uma simulação local de retry, backoff exponencial e jitter. Não é a API da Clicksign. O zip para baixar é `demo-retry/demo-retry.zip`. O passo a passo está em [Integração resiliente](https://developers.clicksign.com/docs/integracao-resiliente).
