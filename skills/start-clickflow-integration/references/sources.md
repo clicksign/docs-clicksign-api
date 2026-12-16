@@ -2,7 +2,7 @@
 
 Every page below is the official Clicksign documentation, served as Markdown, and it is the source of truth: the reference files of this skill distill it (reviewed on 2026-12-16) and the live page wins when they disagree. The skill reads the pages marked **Read every run** at the start of each run, and the pages marked **Read when needed** when the journey or the payload calls for them. Fetch each page once per run. Do not use any other source.
 
-**Read every run:** `flow-primeiros-passos`, `flow-orquestrador`, `flow-executor` and `flow-webhooks`. **Read when needed:** the module page of each step type in the journey, `api-3-ou-clickflow` when deciding between the API 3.0 and ClickFlow, `flow-exemplos` and the recipe when starting from an example, and the reference page of an endpoint before building its payload.
+**Read every run:** `flow-primeiros-passos`, `flow-orquestrador`, `flow-executor` and `flow-webhooks`. **Read when needed:** the module page of each step type in the journey (for a `form` step, also `form-primeiros-passos` and `form-criar-utilizar`, before designing the schema), `api-3-ou-clickflow` when deciding between the API 3.0 and ClickFlow, `flow-exemplos` and the recipe when starting from an example, and the reference page of an endpoint before building its payload.
 
 ## Index
 
@@ -34,6 +34,10 @@ Every page below is the official Clicksign documentation, served as Markdown, an
 | Authentication module (`verify`) | https://developers.clicksign.com/docs/autenticacao.md |
 | KYC module (`kyc`) | https://developers.clicksign.com/docs/kyc.md |
 | Data collection module, ClickForm (`form`) | https://developers.clicksign.com/docs/clickform.md |
+| ClickForm: first steps (create form, version, run) | https://developers.clicksign.com/docs/form-primeiros-passos.md |
+| ClickForm: field types, conditions, prefill, update rules | https://developers.clicksign.com/docs/form-criar-utilizar.md |
+| ClickForm: webhook and what `responses` carries | https://developers.clicksign.com/docs/form-webhooks.md |
+| ClickForm: recipe (form, version, run) | https://developers.clicksign.com/recipes/clickform-criar-formulario-versao-run.md |
 | Acceptance and notification modules (`consent`) | https://developers.clicksign.com/docs/aceite-e-notificacao.md |
 
 ## Reference pages (endpoints, with examples)

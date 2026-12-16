@@ -68,4 +68,8 @@ Rules that change the code:
 
 ## Idempotency of your own dispatch
 
-The documentation does not describe an idempotency key for `POST /execute`. Store the execution id in the same transaction that records the business trigger, and make the trigger safe to retry on your side (check before dispatching), instead of assuming a retried `POST` is deduplicated.
+The documentation does not describe an idempotency key for `POST /execute`. Never assume a retried `POST` is deduplicated, and a local transaction does not make `POST /execute` atomic with saving the id: the server can create the execution and the response can be lost, or the local write can roll back, and a second `POST` would start another execution (repeating messages and billed checks). So:
+
+1. Before the call, reserve the business record atomically (unique constraint, conditional update or lock) and persist an attempt with a client-side reference. Checking "is the id empty" first is not enough under concurrency.
+2. Call `POST /execute`; on success, save the `execution_id` on the attempt.
+3. On a timeout, a lost response or a local failure after the call, mark the attempt uncertain. Do not repeat the `POST` automatically. Reconcile first: look for the execution (the documentation shows reads by `execution_id` only, not a lookup by your own reference, so wait for the webhook events, which carry the `execution_id`, and when nothing arrives have a person check the executions in the Clicksign app), and let a person or an explicit command decide to dispatch again.
