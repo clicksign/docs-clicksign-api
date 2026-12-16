@@ -36,29 +36,16 @@ body:json {
         "value": "review"
       },
       "context": {
-        "authentication": "documentscopy",
-        "result_policy": "passthrough"
-      }
-    },
-    {
-      "type": "kyc",
-      "condition": {
-        "step_id": 2,
-        "field": "decision",
-        "operator": "equals",
-        "value": "review"
-      },
-      "context": {
-        "type": "customer"
+        "authentication": "documentscopy"
       }
     },
     {
       "type": "verify",
       "condition": {
-        "step_id": 4,
+        "step_id": 2,
         "field": "decision",
         "operator": "equals",
-        "value": "approved"
+        "value": "review"
       },
       "context": {
         "authentication": "facematch"
@@ -85,5 +72,5 @@ body:json {
 }
 
 docs {
-  Esteira de verificação reforçada em seis steps. O `verify` com `biometric_behavior` confirma a identidade e o primeiro `kyc` decide. Se a decisão for `approved`, os steps 3 a 5 são pulados e a jornada segue para a assinatura. Se for `review`, rodam o `verify` com `documentscopy`, o segundo `kyc` e o `verify` com `facematch`, cada um com a `condition` que lê o KYC anterior (`step_id` é a posição do step, a partir de 1). Os dois `verify` que antecedem um `kyc` usam `result_policy: passthrough`; o facematch fica no padrão `strict`. O documento do `signature` chega na execução, em `files`.
+  Esteira de verificação reforçada em cinco steps. O `verify` com `biometric_behavior` confirma a identidade e o `kyc` decide. Se a decisão for `approved`, os steps 3 e 4 são pulados e a jornada segue para a assinatura. Se for `review`, rodam o `verify` com `documentscopy` e o `verify` com `facematch`, ambos com a mesma `condition` que lê o KYC do step 2 (`step_id` é a posição do step, a partir de 1). Só o `verify` do step 1 usa `result_policy: passthrough`, para o KYC arbitrar; a documentoscopia e o facematch ficam no padrão `strict` e encerram a execução se reprovarem. O documento do `signature` chega na execução, em `files`.
 }
