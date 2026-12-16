@@ -6,7 +6,7 @@ The webhook goes to the `callback_url` sent on each `POST /execute`. Without the
 
 ## What the URL must be
 
-Refused: a scheme other than `https`; a URL without host; user and password in the URL; a host that resolves to loopback, private network, link-local (including the cloud metadata address), unspecified or multicast. The same check runs again at delivery time. For tests, use a public `https` URL.
+Refused: a scheme other than `https`; a URL without host; credentials embedded in the URL; a host that resolves to loopback, private network, link-local (including the cloud metadata address), unspecified or multicast. The same check runs again at delivery time. For tests, use a public `https` URL.
 
 ## Events
 

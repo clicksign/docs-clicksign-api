@@ -1,6 +1,8 @@
 # Official sources
 
-Every page below is the official Clicksign documentation, served as Markdown. You should not need to fetch most of them: [journey.md](journey.md), [execution.md](execution.md), [webhooks.md](webhooks.md), [decisions.md](decisions.md) and [delivery.md](delivery.md) already distill what the default flow needs. Fetch one page here only for a field, enum or response none of those files spell out, or for a gap [limits.md](limits.md) flags — never to double-check something already stated in this skill's own files. Do not use any other source.
+Every page below is the official Clicksign documentation, served as Markdown, and it is the source of truth: the reference files of this skill distill it (reviewed on 2026-12-16) and the live page wins when they disagree. The skill reads the pages marked **Read every run** at the start of each run, and the pages marked **Read when needed** when the journey or the payload calls for them. Fetch each page once per run. Do not use any other source.
+
+**Read every run:** `flow-primeiros-passos`, `flow-orquestrador`, `flow-executor` and `flow-webhooks`. **Read when needed:** the module page of each step type in the journey, `api-3-ou-clickflow` when deciding between the API 3.0 and ClickFlow, `flow-exemplos` and the recipe when starting from an example, and the reference page of an endpoint before building its payload.
 
 ## Index
 

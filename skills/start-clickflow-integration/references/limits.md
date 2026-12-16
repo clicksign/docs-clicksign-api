@@ -5,12 +5,12 @@ Say these out loud when they matter; never fill them with a guess.
 ## Gaps
 
 - **Idempotency of `POST /execute`.** The documentation does not describe an idempotency key. Guard the dispatch on your side.
-- **Envelope webhook for flow-created envelopes.** Not stated whether the account's API 3.0 envelope webhook also fires for the envelope a `signature` step creates. Verify in the sandbox; rely on the ClickFlow webhook and the `GET` meanwhile.
 - **Webhook retry and order.** Documented as no retry and no guaranteed order; the number of attempts and delays are not applicable.
 - **Provider order and availability of each `verify` authentication.** The Orchestrator page lists the values; billing and availability per account are not documented. Ask the developer and point to Clicksign's team for anything about price or enablement.
+- **Response shape of `GET /flows`.** The portal shows only the empty list (`[]`). Observed in the sandbox: a list of flow objects with `flow_id`, `name` and `status`. If the code depends on it (for example to make the setup idempotent), say it is observed, not documented, and check the reference page.
 - **Size limit of a document sent in the dispatch.** Only the 16 MiB body limit is documented.
 - **Creating the resources a step points to** (form version, template, acceptance and consent templates) is documented on their own pages, not here; see [sources.md](sources.md).
-- **Anything not on a page listed in [sources.md](sources.md)**: say what needs checking and ask.
+- **Anything neither the live pages nor these files state**: say what needs checking, name the page in [sources.md](sources.md), and ask.
 
 ## Out of scope
 
